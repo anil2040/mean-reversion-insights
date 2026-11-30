@@ -1,98 +1,59 @@
 {
-  "date": "2026-11-27",
-  "time_collected_utc": "16:52",
+  "date": "2026-11-30",
+  "time_collected_utc": "16:50",
   "futures": {
-    "sp500": {
-      "change_pct": 1.6,
-      "direction": "up"
-    },
-    "nasdaq100": {
-      "change_pct": 2.2,
-      "direction": "up"
-    },
-    "dow": {
-      "change_pct": 1.3,
-      "direction": "up"
-    },
+    "sp500":     {"change_pct": 0.39, "direction": "up"},
+    "nasdaq100": {"change_pct": 0.76, "direction": "up"},
+    "dow":       {"change_pct": 0.19, "direction": "up"},
     "sentiment": "bullish"
   },
   "etf_pe": {
-    "URTH": {
-      "pe_ttm": 20.48,
-      "proxy_for": "MSCI World",
-      "source": "stockanalysis.com"
-    },
-    "EFA": {
-      "pe_ttm": 16.8,
-      "proxy_for": "MSCI EAFE ex-US Developed",
-      "source": "stockanalysis.com"
-    }
+    "URTH": {"pe_ttm": 20.75, "proxy_for": "MSCI World",
+             "source": "stockanalysis.com"},
+    "EFA":  {"pe_ttm": 16.22, "proxy_for": "MSCI EAFE ex-US Developed",
+             "source": "stockanalysis.com"}
   },
   "rates_commodities": {
-    "treasury_10yr_pct": 4.93,
-    "crude_oil_usd": 83.21,
+    "treasury_10yr_pct": 4.97,
+    "crude_oil_usd": 84.03,
     "crude_oil_type": "WTI"
   },
   "macro_events": [
-    "Markets price a 25 basis point Fed rate hike at the December 9 meeting as nearly certain",
-    "Houthi attacks on Saudi energy facilities keep Middle East supply risk in focus ahead of Sunday's OPEC+ meeting",
-    "Tokyo core CPI rose to 2.9% year over year in November, supporting expectations of a Bank of Japan rate hike in December"
+    "Markets price a 25 basis point Fed rate hike at the December 9 decision as highly likely",
+    "OPEC+ postponed updating 2027 output targets amid Iran war uncertainty and concern over attacks on energy infrastructure",
+    "China's November manufacturing PMI showed contraction for a second straight month"
   ],
   "sector_movers": {
     "leading": [
-      {
-        "sector": "Communication Services",
-        "change_pct": 1.92,
-        "reason": "Broad tech-led rebound, with Meta higher"
-      },
-      {
-        "sector": "Consumer Discretionary",
-        "change_pct": 1.78,
-        "reason": "Early Black Friday online sales data, with Amazon and Tesla higher"
-      }
+      {"sector": "Energy",     "change_pct": 1.30, "reason": "Higher crude oil on Middle East supply risk"},
+      {"sector": "Technology", "change_pct": 1.10, "reason": "AI infrastructure demand lifting chip and memory shares"}
     ],
     "lagging": [
-      {
-        "sector": "Health Care",
-        "change_pct": -0.03,
-        "reason": "Vertex fell after the FDA extended a drug review"
-      },
-      {
-        "sector": "Utilities",
-        "change_pct": 0.03,
-        "reason": "Defensive shares trailed as money favored growth"
-      }
+      {"sector": "Consumer Staples", "change_pct": -1.70, "reason": "Rotation out of defensive shares, with food and beverage names lower"},
+      {"sector": "Health Care",      "change_pct": -1.00, "reason": "Selling as money rotated into beaten-down groups"}
     ]
   },
   "global_markets": {
-    "europe": {
-      "index": "STOXX600",
-      "direction": "up",
-      "change_pct": 0.92
-    },
-    "asia": {
-      "index": "Nikkei",
-      "direction": "up",
-      "change_pct": 2.11
-    }
+    "europe": {"index": "STOXX600", "direction": "up", "change_pct": 0.30},
+    "asia":   {"index": "Nikkei",   "direction": "up", "change_pct": 2.32}
   },
-  "open_focus": "Traders are watching whether the AI and chip stock rebound holds through the shortened Black Friday session, which closes at 1:00 PM ET.",
+  "open_focus": "Traders are watching whether the AI and chip stock rebound holds through month-end, ahead of Nvidia's CEO testifying to Congress and Friday's November jobs report.",
   "market_prices": {
     "sp500": {
-      "prev_close": 7182.78,
-      "current": 7270.31,
-      "change_pct": 1.22,
-      "source_time_et": "10:56"
+      "prev_close": 7297.49,
+      "current":    7327.04,
+      "change_pct": 0.40,
+      "source_time_et": "10:20"
     },
     "rut": {
-      "prev_close": 2704.06,
-      "current": 2737.48,
-      "change_pct": 1.24,
-      "source_time_et": "10:40"
+      "prev_close": 2750.30,
+      "current":    2747.51,
+      "change_pct": -0.10,
+      "source_time_et": "10:20"
     },
     "vix": {
-      "prev_close": 28.29,
-      "current": 25.19
+      "prev_close": 23.81,
+      "current":    23.04
     }
   }
 }

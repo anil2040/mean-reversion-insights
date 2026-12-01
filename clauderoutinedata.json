@@ -1,59 +1,59 @@
 {
-  "date": "2026-11-30",
-  "time_collected_utc": "16:50",
+  "date": "2026-12-01",
+  "time_collected_utc": "16:52",
   "futures": {
-    "sp500":     {"change_pct": 0.39, "direction": "up"},
-    "nasdaq100": {"change_pct": 0.76, "direction": "up"},
-    "dow":       {"change_pct": 0.19, "direction": "up"},
+    "sp500":     {"change_pct": 0.66, "direction": "up"},
+    "nasdaq100": {"change_pct": 1.10, "direction": "up"},
+    "dow":       {"change_pct": 0.20, "direction": "up"},
     "sentiment": "bullish"
   },
   "etf_pe": {
     "URTH": {"pe_ttm": 20.75, "proxy_for": "MSCI World",
-             "source": "stockanalysis.com"},
+             "source": "carried forward from 2026-11-30 stockanalysis.com value; no fresh source could be read today"},
     "EFA":  {"pe_ttm": 16.22, "proxy_for": "MSCI EAFE ex-US Developed",
-             "source": "stockanalysis.com"}
+             "source": "stockanalysis.com (page as of 2026-11-20)"}
   },
   "rates_commodities": {
-    "treasury_10yr_pct": 4.97,
-    "crude_oil_usd": 84.03,
+    "treasury_10yr_pct": 5.06,
+    "crude_oil_usd": 86.41,
     "crude_oil_type": "WTI"
   },
   "macro_events": [
-    "Markets price a 25 basis point Fed rate hike at the December 9 decision as highly likely",
-    "OPEC+ postponed updating 2027 output targets amid Iran war uncertainty and concern over attacks on energy infrastructure",
-    "China's November manufacturing PMI showed contraction for a second straight month"
+    "Markets price about a 92% chance of a 25 basis point Fed rate hike at next week's meeting",
+    "Oil jumped as Middle East attacks continued, including threats to tankers in the Strait of Hormuz and missiles intercepted on the way to Riyadh",
+    "US ISM manufacturing was 55.4 in November versus 55.5 prior, and October job openings of about 7.7 million topped the 7.45 million consensus"
   ],
   "sector_movers": {
     "leading": [
-      {"sector": "Energy",     "change_pct": 1.30, "reason": "Higher crude oil on Middle East supply risk"},
-      {"sector": "Technology", "change_pct": 1.10, "reason": "AI infrastructure demand lifting chip and memory shares"}
+      {"sector": "Energy",     "change_pct": 2.38, "reason": "Oil rebound and an OPEC+ capacity dispute (opening reading)"},
+      {"sector": "Technology", "change_pct": 1.10, "reason": "AI trade resilience led by Nvidia (opening reading)"}
     ],
     "lagging": [
-      {"sector": "Consumer Staples", "change_pct": -1.70, "reason": "Rotation out of defensive shares, with food and beverage names lower"},
-      {"sector": "Health Care",      "change_pct": -1.00, "reason": "Selling as money rotated into beaten-down groups"}
+      {"sector": "Consumer Discretionary", "change_pct": -0.72, "reason": "10-year yield near 5% weighs on consumer spending outlook (opening reading)"},
+      {"sector": "Real Estate",            "change_pct": 0.02,  "reason": "Flat at the open; full sector ranking not available"}
     ]
   },
   "global_markets": {
-    "europe": {"index": "STOXX600", "direction": "up", "change_pct": 0.30},
-    "asia":   {"index": "Nikkei",   "direction": "up", "change_pct": 2.32}
+    "europe": {"index": "STOXX600", "direction": "up", "change_pct": 0.79},
+    "asia":   {"index": "Nikkei",   "direction": "up", "change_pct": 0.47}
   },
-  "open_focus": "Traders are watching whether the AI and chip stock rebound holds through month-end, ahead of Nvidia's CEO testifying to Congress and Friday's November jobs report.",
+  "open_focus": "Traders are watching whether the Nvidia-led AI rebound holds during CEO Jensen Huang's visit to Congress, with the 10-year yield around 5%, oil jumping, and Friday's jobs report ahead.",
   "market_prices": {
     "sp500": {
-      "prev_close": 7297.49,
-      "current":    7327.04,
-      "change_pct": 0.40,
-      "source_time_et": "10:20"
+      "prev_close": 7344.73,
+      "current":    7372.09,
+      "change_pct": 0.37,
+      "source_time_et": "10:13"
     },
     "rut": {
-      "prev_close": 2750.30,
-      "current":    2747.51,
-      "change_pct": -0.10,
-      "source_time_et": "10:20"
+      "prev_close": 2751.27,
+      "current":    2758.89,
+      "change_pct": 0.28,
+      "source_time_et": "10:13"
     },
     "vix": {
-      "prev_close": 23.81,
-      "current":    23.04
+      "prev_close": 21.96,
+      "current":    20.14
     }
   }
 }

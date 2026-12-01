@@ -167,12 +167,12 @@
       "is_index": false,
       "group": "CREDIT",
       "insight": "Junk bond premium \u00b7 <3%=calm \u00b7 >6%=credit fear/stress",
-      "current": "3.68%",
-      "mo3": "2.60%",
-      "mo12": "2.94%",
+      "current": "3.60%",
+      "mo3": "2.63%",
+      "mo12": "2.92%",
       "trend": "\u25b2",
-      "date": "Nov 27 2026",
-      "obs_date": "2026-11-27",
+      "date": "Nov 30 2026",
+      "obs_date": "2026-11-30",
       "sig": "Near normal range -- credit not flashing a directional macro signal today",
       "ma4": null
     },
@@ -211,13 +211,13 @@
       "fallback_id": "DCOILWTICO",
       "prefix": "$",
       "insight": "Energy price \u00b7 >$85 = inflation pressure & input cost risk",
-      "current": "$84.0",
+      "current": "$86.5",
       "mo3": "$85.8",
       "mo12": "$60.7",
-      "trend": "\u25bc",
+      "trend": "\u25b2",
       "date": "Dec 01 2026",
       "obs_date": "2026-12-01",
-      "sig": "Easing energy prices -- removes one inflationary pressure; positive for Fed flexibility"
+      "sig": "Moderate energy pricing -- not a dominant swing factor for the macro picture today"
     },
     "fetched": "2026-12-01",
     "as_of": "2026-12-01"
@@ -234,7 +234,7 @@
       "prefix": "$",
       "no_pct": true,
       "insight": "Fear/inflation hedge \u00b7 rising+lowVIX = stealth fear signal",
-      "current": "$3,672",
+      "current": "$3,635",
       "mo3": "$4,482",
       "mo12": "$4,066",
       "trend": "\u25bc",
@@ -288,7 +288,7 @@
   },
   "fear_greed": {
     "value": {
-      "score": 29,
+      "score": 35,
       "label": "Fear",
       "color": "#e97316",
       "signal": "Pessimism elevated -- watch for entry setups",
@@ -304,25 +304,25 @@
   "market_indicators": {
     "value": {
       "vix": {
-        "value": "21.33",
+        "value": "20.10",
         "label": "CAUTIOUS",
         "color": "#e97316",
         "signal": "\u2192 Slightly elevated -- no broad panic signal",
         "prev": "21.96"
       },
       "spx": {
-        "value": "7,345",
-        "chg": "+0.65%",
+        "value": "7,403",
+        "chg": "+0.79%",
         "label": "UP",
         "color": "#86c440",
-        "prev": "7,297"
+        "prev": "7,345"
       },
       "rut": {
-        "value": "2,751",
-        "chg": "+0.03%",
-        "label": "FLAT",
-        "color": "#6b7280",
-        "prev": "2,750"
+        "value": "2,771",
+        "chg": "+0.71%",
+        "label": "UP",
+        "color": "#86c440",
+        "prev": "2,751"
       },
       "urth_pe": 20.75,
       "urth_pe_stale": false,
@@ -332,7 +332,7 @@
       "efa_pe_source": "Claude Routine",
       "market_state": "OPEN",
       "market_status_label": "",
-      "pulse": "S&P +0.65% (UP) \u00b7 Russell +0.03% (FLAT) \u00b7 VIX 21.3 (CAUTIOUS) -- mixed -- stay selective"
+      "pulse": "S&P +0.79% (UP) \u00b7 Russell +0.71% (UP) \u00b7 VIX 20.1 (CAUTIOUS) -- broad strength -- be selective"
     },
     "fetched": "2026-12-01",
     "as_of": "2026-12-01"

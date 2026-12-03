@@ -1,98 +1,59 @@
 {
-  "date": "2026-12-02",
-  "time_collected_utc": "16:45",
+  "date": "2026-12-03",
+  "time_collected_utc": "16:50",
   "futures": {
-    "sp500": {
-      "change_pct": 0.08,
-      "direction": "up"
-    },
-    "nasdaq100": {
-      "change_pct": -0.51,
-      "direction": "down"
-    },
-    "dow": {
-      "change_pct": 0.51,
-      "direction": "up"
-    },
-    "sentiment": "neutral"
+    "sp500":     {"change_pct": -1.00, "direction": "down"},
+    "nasdaq100": {"change_pct": -0.80, "direction": "down"},
+    "dow":       {"change_pct": -1.00, "direction": "down"},
+    "sentiment": "bearish"
   },
   "etf_pe": {
-    "URTH": {
-      "pe_ttm": 22.34,
-      "proxy_for": "MSCI World",
-      "source": "stockanalysis.com (page header dated 2026-10-27; P/E not separately dated)"
-    },
-    "EFA": {
-      "pe_ttm": 16.22,
-      "proxy_for": "MSCI EAFE ex-US Developed",
-      "source": "stockanalysis.com (page as of 2026-11-20)"
-    }
+    "URTH": {"pe_ttm": 22.34, "proxy_for": "MSCI World",
+             "source": "stockanalysis.com (page last checked 2026-10-27)"},
+    "EFA":  {"pe_ttm": 16.22, "proxy_for": "MSCI EAFE ex-US Developed",
+             "source": "stockanalysis.com (page as of 2026-11-20)"}
   },
   "rates_commodities": {
-    "treasury_10yr_pct": 5.08,
-    "crude_oil_usd": 87.83,
+    "treasury_10yr_pct": 5.10,
+    "crude_oil_usd": 85.51,
     "crude_oil_type": "WTI"
   },
   "macro_events": [
-    "ADP November private payrolls were 76K versus 80K expected, while strong data keeps Fed rate hike bets alive ahead of next week's meeting and Friday's payrolls report",
-    "Oil rose as vessel attacks in the Strait of Hormuz and Saudi/Houthi incidents threaten Middle East supply",
-    "Nvidia and AI chip scrutiny: Jensen Huang's long congressional testimony on chip diversions to China pressured chip stocks and Nasdaq futures"
+    "NSA warning urging a move to post-quantum encryption sparked a sharp crypto selloff and a rally in cybersecurity names",
+    "Labor data ahead of Friday's payrolls: ADP showed 76K private jobs added in November and initial jobless claims were 181K",
+    "Iran resumed attacks in the Strait of Hormuz, keeping Middle East oil supply risk in focus"
   ],
   "sector_movers": {
     "leading": [
-      {
-        "sector": "Energy",
-        "change_pct": null,
-        "reason": "Oil higher on Hormuz supply fears (no sector % found)"
-      },
-      {
-        "sector": "Financials",
-        "change_pct": null,
-        "reason": "Higher yields and rate hike bets (no sector % found)"
-      }
+      {"sector": "Technology", "change_pct": 0.10, "reason": "Cybersecurity names rallied on the encryption warning"},
+      {"sector": "Not found",  "change_pct": null, "reason": "No second leading sector found"}
     ],
     "lagging": [
-      {
-        "sector": "Technology",
-        "change_pct": null,
-        "reason": "Software and chip earnings reactions plus Nvidia scrutiny (no sector % found)"
-      },
-      {
-        "sector": "Communication Services",
-        "change_pct": null,
-        "reason": "Weak with tech after earnings reactions (no sector % found)"
-      }
+      {"sector": "Financials", "change_pct": -2.00, "reason": "Encryption fears hit financial and crypto-linked names"},
+      {"sector": "Not found",  "change_pct": null, "reason": "No second lagging sector found"}
     ]
   },
   "global_markets": {
-    "europe": {
-      "index": "FTSE 100 (STOXX 600 not found)",
-      "direction": "up",
-      "change_pct": 0.64
-    },
-    "asia": {
-      "index": "Nikkei 225",
-      "direction": "up",
-      "change_pct": 0.46
-    }
+    "europe": {"index": "STOXX600", "direction": "up", "change_pct": 0.11},
+    "asia":   {"index": "Nikkei 225", "direction": "up", "change_pct": 1.61}
   },
-  "open_focus": "Traders are focused on Nvidia and AI chip scrutiny after Huang's congressional testimony, with Salesforce earnings and Friday's jobs report ahead.",
+  "open_focus": "Traders are looking to Friday's November payrolls report and the December 9 Fed decision, where a quarter-point hike is heavily priced in.",
   "market_prices": {
     "sp500": {
-      "prev_close": 7404.2,
-      "current": 7400.66,
-      "change_pct": -0.05,
-      "source_time_et": "10:27"
+      "prev_close": 7401.26,
+      "current":    7383.64,
+      "change_pct": -0.24,
+      "source_time_et": "10:55"
     },
     "rut": {
-      "prev_close": 2765.15,
-      "current": 2783.0,
-      "change_pct": 0.65,
-      "source_time_et": "10:27"
+      "prev_close": 2781.24,
+      "current":    2768.43,
+      "change_pct": -0.46,
+      "source_time_et": "10:55"
     },
     "vix": {
-      "prev_close": 19.26,
-      "current": null
+      "prev_close": 18.38,
+      "current":    19.41
     }
   }
 }

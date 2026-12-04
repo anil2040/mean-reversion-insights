@@ -1,59 +1,59 @@
 {
-  "date": "2026-12-03",
-  "time_collected_utc": "16:50",
+  "date": "2026-12-04",
+  "time_collected_utc": "16:43",
   "futures": {
-    "sp500":     {"change_pct": -1.00, "direction": "down"},
-    "nasdaq100": {"change_pct": -0.80, "direction": "down"},
-    "dow":       {"change_pct": -1.00, "direction": "down"},
-    "sentiment": "bearish"
+    "sp500":     {"change_pct": null, "direction": "down"},
+    "nasdaq100": {"change_pct": -1.63, "direction": "down"},
+    "dow":       {"change_pct": null, "direction": "up"},
+    "sentiment": "neutral"
   },
   "etf_pe": {
     "URTH": {"pe_ttm": 22.34, "proxy_for": "MSCI World",
-             "source": "stockanalysis.com (page last checked 2026-10-27)"},
+             "source": "stockanalysis.com (carried forward, page last checked 2026-10-27)"},
     "EFA":  {"pe_ttm": 16.22, "proxy_for": "MSCI EAFE ex-US Developed",
-             "source": "stockanalysis.com (page as of 2026-11-20)"}
+             "source": "stockanalysis.com (carried forward, page as of 2026-11-20)"}
   },
   "rates_commodities": {
-    "treasury_10yr_pct": 5.10,
-    "crude_oil_usd": 85.51,
+    "treasury_10yr_pct": null,
+    "crude_oil_usd": 83.17,
     "crude_oil_type": "WTI"
   },
   "macro_events": [
-    "NSA warning urging a move to post-quantum encryption sparked a sharp crypto selloff and a rally in cybersecurity names",
-    "Labor data ahead of Friday's payrolls: ADP showed 76K private jobs added in November and initial jobless claims were 181K",
-    "Iran resumed attacks in the Strait of Hormuz, keeping Middle East oil supply risk in focus"
+    "US payrolls unexpectedly fell by 6,000 in November while the unemployment rate dropped to 4.0%",
+    "Treasury yields fell after the jobs report as traders cut bets on Fed tightening",
+    "Oil extended losses as rising US petroleum supplies offset Middle East shipping risks"
   ],
   "sector_movers": {
     "leading": [
-      {"sector": "Technology", "change_pct": 0.10, "reason": "Cybersecurity names rallied on the encryption warning"},
-      {"sector": "Not found",  "change_pct": null, "reason": "No second leading sector found"}
+      {"sector": "Not found",  "change_pct": null, "reason": "No confirmed leading sector found"},
+      {"sector": "Not found",  "change_pct": null, "reason": "No confirmed leading sector found"}
     ],
     "lagging": [
-      {"sector": "Financials", "change_pct": -2.00, "reason": "Encryption fears hit financial and crypto-linked names"},
+      {"sector": "Technology", "change_pct": null, "reason": "OpenAI revenue report revived AI demand fears, Nvidia fell"},
       {"sector": "Not found",  "change_pct": null, "reason": "No second lagging sector found"}
     ]
   },
   "global_markets": {
-    "europe": {"index": "STOXX600", "direction": "up", "change_pct": 0.11},
-    "asia":   {"index": "Nikkei 225", "direction": "up", "change_pct": 1.61}
+    "europe": {"index": "STOXX600", "direction": "down", "change_pct": -0.25},
+    "asia":   {"index": "Nikkei 225", "direction": "down", "change_pct": -2.76}
   },
-  "open_focus": "Traders are looking to Friday's November payrolls report and the December 9 Fed decision, where a quarter-point hike is heavily priced in.",
+  "open_focus": "Traders are weighing the surprise November job losses and what they mean for the coming Fed decision against renewed AI demand fears hitting Nvidia and other tech stocks.",
   "market_prices": {
     "sp500": {
-      "prev_close": 7401.26,
-      "current":    7383.64,
-      "change_pct": -0.24,
-      "source_time_et": "10:55"
+      "prev_close": 7405.98,
+      "current":    null,
+      "change_pct": null,
+      "source_time_et": "11:43"
     },
     "rut": {
-      "prev_close": 2781.24,
-      "current":    2768.43,
-      "change_pct": -0.46,
-      "source_time_et": "10:55"
+      "prev_close": 2778.70,
+      "current":    null,
+      "change_pct": null,
+      "source_time_et": "11:43"
     },
     "vix": {
-      "prev_close": 18.38,
-      "current":    19.41
+      "prev_close": 18.46,
+      "current":    null
     }
   }
 }

@@ -16,8 +16,8 @@
       "sig": "Broad inflation re-igniting -- input costs rising across sectors, margin compression risk",
       "ma4": null
     },
-    "fetched": "2026-12-04",
-    "as_of": "2026-12-04"
+    "fetched": "2026-12-07",
+    "as_of": "2026-12-07"
   },
   "fred_Core CPI": {
     "value": {
@@ -36,8 +36,8 @@
       "sig": "Re-heating -- service sector inflation erodes real returns and PE expansion",
       "ma4": null
     },
-    "fetched": "2026-12-04",
-    "as_of": "2026-12-04"
+    "fetched": "2026-12-07",
+    "as_of": "2026-12-07"
   },
   "fred_PCE Inflation": {
     "value": {
@@ -56,8 +56,8 @@
       "sig": "Fed's own preferred gauge well above target -- gap between Wall St optimism and reality",
       "ma4": null
     },
-    "fetched": "2026-12-04",
-    "as_of": "2026-12-04"
+    "fetched": "2026-12-07",
+    "as_of": "2026-12-07"
   },
   "fred_Core PCE": {
     "value": {
@@ -76,8 +76,8 @@
       "sig": "Re-accelerating at 65% above Fed target -- hike risk rising, PE compression ahead",
       "ma4": null
     },
-    "fetched": "2026-12-04",
-    "as_of": "2026-12-04"
+    "fetched": "2026-12-07",
+    "as_of": "2026-12-07"
   },
   "fred_10Y Treasury": {
     "value": {
@@ -87,17 +87,17 @@
       "is_index": false,
       "group": "RATES",
       "insight": "Risk-free rate \u00b7 rising compresses P/E multiples \u00b7 avg ~4%",
-      "current": "5.07%",
-      "mo3": "4.67%",
-      "mo12": "4.13%",
+      "current": "5.08%",
+      "mo3": "4.73%",
+      "mo12": "4.12%",
       "trend": "\u25b2",
-      "date": "Dec 02 2026",
-      "obs_date": "2026-12-02",
+      "date": "Dec 03 2026",
+      "obs_date": "2026-12-03",
       "sig": "Surging past 5% -- PE multiples compress mechanically, bond math competes with equities",
       "ma4": null
     },
-    "fetched": "2026-12-04",
-    "as_of": "2026-12-04"
+    "fetched": "2026-12-07",
+    "as_of": "2026-12-07"
   },
   "fred_2Y Treasury": {
     "value": {
@@ -108,16 +108,16 @@
       "group": "RATES",
       "insight": "Fed expectations proxy \u00b7 rising = no rate cuts priced in",
       "current": "4.86%",
-      "mo3": "4.20%",
-      "mo12": "3.60%",
+      "mo3": "4.34%",
+      "mo12": "3.58%",
       "trend": "\u25b2",
-      "date": "Dec 02 2026",
-      "obs_date": "2026-12-02",
+      "date": "Dec 03 2026",
+      "obs_date": "2026-12-03",
       "sig": "Market pricing in zero rate cuts -- tight monetary policy embedded for the foreseeable future",
       "ma4": null
     },
-    "fetched": "2026-12-04",
-    "as_of": "2026-12-04"
+    "fetched": "2026-12-07",
+    "as_of": "2026-12-07"
   },
   "fred_Yield Curve (10Y-2Y)": {
     "value": {
@@ -128,16 +128,16 @@
       "group": "RATES",
       "insight": "Negative = inverted = recession signal 12-18mo ahead",
       "current": "0.22%",
-      "mo3": "0.39%",
-      "mo12": "0.54%",
+      "mo3": "0.41%",
+      "mo12": "0.55%",
       "trend": "\u25bc",
-      "date": "Dec 03 2026",
-      "obs_date": "2026-12-03",
+      "date": "Dec 04 2026",
+      "obs_date": "2026-12-04",
       "sig": "Nearly flat -- disinversion underway but not yet a steepening growth signal; watch direction",
       "ma4": null
     },
-    "fetched": "2026-12-04",
-    "as_of": "2026-12-04"
+    "fetched": "2026-12-07",
+    "as_of": "2026-12-07"
   },
   "fred_Fed Funds Rate": {
     "value": {
@@ -151,13 +151,13 @@
       "mo3": "3.63%",
       "mo12": "3.89%",
       "trend": "\u25b2",
-      "date": "Dec 02 2026",
-      "obs_date": "2026-12-02",
+      "date": "Dec 03 2026",
+      "obs_date": "2026-12-03",
       "sig": "Fed has been HIKING -- tightening restarted; pressure on long-duration valuations and leveraged balance sheets",
       "ma4": null
     },
-    "fetched": "2026-12-04",
-    "as_of": "2026-12-04"
+    "fetched": "2026-12-07",
+    "as_of": "2026-12-07"
   },
   "fred_HY Credit Spread": {
     "value": {
@@ -167,17 +167,17 @@
       "is_index": false,
       "group": "CREDIT",
       "insight": "Junk bond premium \u00b7 <3%=calm \u00b7 >6%=credit fear/stress",
-      "current": "3.48%",
-      "mo3": "2.65%",
-      "mo12": "2.85%",
+      "current": "3.55%",
+      "mo3": "2.68%",
+      "mo12": "2.89%",
       "trend": "\u25b2",
-      "date": "Dec 03 2026",
-      "obs_date": "2026-12-03",
-      "sig": "Tight spreads confirm equity calm is credit-supported -- watch for any widening as an early warning",
+      "date": "Dec 04 2026",
+      "obs_date": "2026-12-04",
+      "sig": "Near normal range -- credit not flashing a directional macro signal today",
       "ma4": null
     },
-    "fetched": "2026-12-04",
-    "as_of": "2026-12-04"
+    "fetched": "2026-12-07",
+    "as_of": "2026-12-07"
   },
   "fred_Unemployment": {
     "value": {
@@ -196,8 +196,8 @@
       "sig": "Very tight labor keeps wage inflation sticky -- good for workers, complicates Fed pivot timing",
       "ma4": null
     },
-    "fetched": "2026-12-04",
-    "as_of": "2026-12-04"
+    "fetched": "2026-12-07",
+    "as_of": "2026-12-07"
   },
   "fred_WTI Crude Oil": {
     "value": {
@@ -211,16 +211,16 @@
       "fallback_id": "DCOILWTICO",
       "prefix": "$",
       "insight": "Energy price \u00b7 >$85 = inflation pressure & input cost risk",
-      "current": "$82.9",
-      "mo3": "$91.3",
-      "mo12": "$58.1",
+      "current": "$82.4",
+      "mo3": "$91.5",
+      "mo12": "$58.8",
       "trend": "\u25bc",
-      "date": "Dec 04 2026",
-      "obs_date": "2026-12-04",
+      "date": "Dec 07 2026",
+      "obs_date": "2026-12-07",
       "sig": "Easing energy prices -- removes one inflationary pressure; positive for Fed flexibility"
     },
-    "fetched": "2026-12-04",
-    "as_of": "2026-12-04"
+    "fetched": "2026-12-07",
+    "as_of": "2026-12-07"
   },
   "fred_Gold Price": {
     "value": {
@@ -234,16 +234,16 @@
       "prefix": "$",
       "no_pct": true,
       "insight": "Fear/inflation hedge \u00b7 rising+lowVIX = stealth fear signal",
-      "current": "$3,775",
-      "mo3": "$4,540",
-      "mo12": "$4,080",
+      "current": "$3,782",
+      "mo3": "$4,477",
+      "mo12": "$4,094",
       "trend": "\u25bc",
-      "date": "Dec 04 2026",
-      "obs_date": "2026-12-04",
+      "date": "Dec 07 2026",
+      "obs_date": "2026-12-07",
       "sig": "Gold retreating -- fear premium fading; risk appetite improving"
     },
-    "fetched": "2026-12-04",
-    "as_of": "2026-12-04"
+    "fetched": "2026-12-07",
+    "as_of": "2026-12-07"
   },
   "fred_Consumer Sentiment": {
     "value": {
@@ -263,8 +263,8 @@
       "sig": "Consumer deeply pessimistic -- spending contraction risk; watch retail and discretionary sectors",
       "ma4": null
     },
-    "fetched": "2026-12-04",
-    "as_of": "2026-12-04"
+    "fetched": "2026-12-07",
+    "as_of": "2026-12-07"
   },
   "fred_Shiller CAPE (US)": {
     "value": {
@@ -288,41 +288,41 @@
   },
   "fear_greed": {
     "value": {
-      "score": 40,
+      "score": 32,
       "label": "Fear",
       "color": "#e97316",
       "signal": "Pessimism elevated -- watch for entry setups",
-      "prev_close": 47,
-      "prev_week": 29,
-      "prev_month": 34,
-      "prev_year": 36,
+      "prev_close": 40,
+      "prev_week": 30,
+      "prev_month": 24,
+      "prev_year": 38,
       "cached": false
     },
-    "fetched": "2026-12-04",
-    "as_of": "2026-12-04"
+    "fetched": "2026-12-07",
+    "as_of": "2026-12-07"
   },
   "market_indicators": {
     "value": {
       "vix": {
-        "value": "20.27",
+        "value": "23.89",
         "label": "CAUTIOUS",
         "color": "#e97316",
         "signal": "\u2192 Slightly elevated -- no broad panic signal",
-        "prev": "18.46"
+        "prev": "21.67"
       },
       "spx": {
-        "value": "7,321",
-        "chg": "-1.15%",
+        "value": "7,215",
+        "chg": "-1.12%",
         "label": "SELLOFF",
         "color": "#c81e1e",
-        "prev": "7,406"
+        "prev": "7,297"
       },
       "rut": {
-        "value": "2,782",
-        "chg": "+0.11%",
-        "label": "UP",
-        "color": "#86c440",
-        "prev": "2,779"
+        "value": "2,733",
+        "chg": "-1.44%",
+        "label": "SELLOFF",
+        "color": "#c81e1e",
+        "prev": "2,773"
       },
       "urth_pe": 22.34,
       "urth_pe_stale": false,
@@ -332,10 +332,10 @@
       "efa_pe_source": "Claude Routine",
       "market_state": "OPEN",
       "market_status_label": "",
-      "pulse": "S&P -1.15% (SELLOFF) \u00b7 Russell +0.11% (UP) \u00b7 VIX 20.3 (CAUTIOUS) -- broad stress -- mean reversion entries emerging"
+      "pulse": "S&P -1.12% (SELLOFF) \u00b7 Russell -1.44% (SELLOFF) \u00b7 VIX 23.9 (CAUTIOUS) -- broad stress -- mean reversion entries emerging"
     },
-    "fetched": "2026-12-04",
-    "as_of": "2026-12-04"
+    "fetched": "2026-12-07",
+    "as_of": "2026-12-07"
   },
   "screens_si": {
     "value": {
@@ -440,7 +440,7 @@
       "CNH": 2,
       "MSI": 1
     },
-    "fetched": "2026-12-04",
+    "fetched": "2026-12-07",
     "as_of": "2026-11-17"
   },
   "screens_mf": {
@@ -646,8 +646,8 @@
         50
       ]
     ],
-    "fetched": "2026-12-04",
-    "as_of": "2026-12-04"
+    "fetched": "2026-12-07",
+    "as_of": "2026-12-07"
   },
   "screens_am": {
     "value": [
@@ -856,8 +856,8 @@
     "as_of": "2026-10-30"
   },
   "weekly_calendar": {
-    "week_of": "2026-11-30",
-    "text": "Earnings and economic calendar\nMonday\nEconomic data:\nMNI Chicago PMI, November (55.3 prior); Dallas Fed manufacturing activity, November (13.4 prior)\nEarnings calendar:\nRubrik (\nRBRK\n)\nTuesday\nEconomic data:\nS&P Global US manufacturing PMI, November final reading (54.5 prior); ISM manufacturing, November (54.9 expected, 55.5 prior); ISM prices paid, November (75.2 prior); ISM new orders, November (55.5 prior); ISM employment, November (52.4 prior); JOLTS job openings, October (7.331 million expected, 7.523 million prior); JOLTS quits rate, October (+2.1% prior); JOLTS layoffs rate, October (+1% prior); Dallas Fed services activity, November (4 prior); Omdia total vehicle sales, November (15.8 million expected, 15.54 million prior)\nEarnings calendar:\nMarvell Technology, (\nMRVL\n) Okta (\nOKTA\n), NetApp (\nNTAP\n), Copart (\nCPRT\n); MongoDB (\nMDB\n)\nWednesday\nEconomic data:\nMBA mortgage applications, week ended Nov. 27; ADP employment change, November (+86,000 prior)\nEarnings calendar:\nSalesforce (\nCRM\n), Bank of Montreal (\nBMO\n), Snowflake (\nSNOW\n), Five Below (\nFIVE\n), The Descartes Systems Group (\nDSGX\n), Macy's (\nM\n), AeroVironment (\nAVAV\n)\nThursday\nEconomic data:\nChallenger job cuts, year-on-year, November (-71.3% prior); Initial jobless claims, week ended Nov. 28; Continuing claims, week ended Nov. 21; S&P Global US services PMI, November final reading (54.7 prior); S&P Global US composite PMI, November final reading (54.6 prior); ISM services index, November (54.7 expected, 54.5 prior); ISM services prices paid, November (73 prior); ISM services new orders, November (55.9 prior); ISM services employment, November (51.4 prior); Factory orders, October (+1.8% prior)\nEarnings calendar:\nRoyal Bank of Canada (\nRY\n), TD Bank (\nTD-PFI.TO\n), Veeva Systems (\nVEEV\n), The Kroger Co. (\nKR\n), Dollar General (\nDG\n), Ulta Beauty (\nULTA\n), DocuSign (\nDOCU\n), Brown-Forman Corporation (\nBF-A\n,\nBF-B\n)\nFriday\nEconomic data:\nChange in nonfarm payrolls, November (+93,000 expected, +165,000 prior); Change in private payrolls, November (+90,000 expected, +159,000 prior); Change in manufacturing payrolls, November (+19,000 prior); Unemployment rate, November (+4.1% expected, +4.1% prior); Average hourly earnings, month-on-month, November (+0.3% expected, +0.4% prior); Average hourly earnings, year-on-year, November (+3% expected, +3.1% prior); U. Mich. sentiment, December preliminary reading (51.5 prior); U. Mich. current conditions, December preliminary reading (49.4 prior); U. Mich. expectations, December preliminary reading (52.9 prior); U. Mich. 1-year inflation, December preliminary reading (3.7% prior); U. Mich. 5-10 year inflation (+3.3% prior)\nEarnings calendar:\nNo notable earnings."
+    "week_of": "2026-12-07",
+    "text": "Earnings and economic calendar\nMonday\nEconomic data:\nNY Fed 1-year inflation expectations, November (+3.85% expected, +3.91% prior); Consumer credit, October ($14.1 billion expected, $27.83 billion prior)\nEarnings calendar:\nToll Brothers (\nTOL\n)\nTuesday\nEconomic data:\nNFIB small business optimism, November (98.4 expected, 97.8 prior); ADP weekly employment change, week ended Nov. 21 (+21,000 prior); Imports, month-on-month, October (+1.2% prior); Exports, month-on-month, October (+1.9% prior); Nonfarm productivity, third quarter final (+4.2% expected, +3.6% prior)\nEarnings calendar:\nSynopsys (\nSNPS\n), AutoZone (\nAZO\n), Casey's General Stores (\nCASY\n), SailPoint (\nSAIL\n), GameStop (\nGME\n), Lululemon Athletica (\nLULU\n)\nWednesday\nEconomic data:\nFOMC rate decision; MBA mortgage applications, week ended Dec. 4 (-3.6% prior); Existing home sales, month-on-month, November (-2% expected, -5.5% prior); Wholesale inventories, month-on-month, October final reading (+0.9% prior)\nEarnings calendar:\nBroadcom (\nAVGO\n), Adobe (\nADBE\n), Chewy (\nCHWY\n), The Campbell's Company (\nCPB\n), Vail Resorts (\nMTN\n)\nThursday\nEconomic data:\nCPI, month-on-month, November\n(+0% expected, +0.4% prior); Core CPI, month-on-month, November (+0.2% expected, +0.3% prior); CPI, year-on-year, November (+3.7% prior); Core CPI, year-on-year, November (+2.9% prior); Initial jobless claims, week ended Dec. 5 (193,000 expected, 181,000 prior); Continuing claims, week ended Nov. 28 (1.73 million prior)\nEarnings calendar:\nCostco (\nCOST\n), Ciena (\nCIEN\n), Birkenstock Holding (\nBIRK\n), Planet Labs (\nPL\n), Uranium Energy Corp. (\nUEC\n)\nFriday\nEconomic data:\nNo notable economic data.\nEarnings calendar:\nNo notable earnings reports."
   },
   "mhs_history": [
     {
@@ -1174,6 +1174,11 @@
       "date": "2026-12-04",
       "score": 86,
       "label": "EXTREME OVERHEATED"
+    },
+    {
+      "date": "2026-12-07",
+      "score": 74,
+      "label": "OVERHEATED"
     }
   ],
   "fred_Jobless Claims (ICSA)": {
@@ -1194,8 +1199,8 @@
       "sig": "4-wk avg: 194,000 | Very tight labor -- consumer spending well supported; wage inflation risk remains",
       "ma4": 194000
     },
-    "fetched": "2026-12-04",
-    "as_of": "2026-12-04"
+    "fetched": "2026-12-07",
+    "as_of": "2026-12-07"
   },
   "fred_GDP Growth YoY": {
     "value": {
@@ -1213,8 +1218,8 @@
       "obs_date": "2026-07-01",
       "sig": "At/above trend growth -- healthy macro backdrop; not a headwind for mean reversion"
     },
-    "fetched": "2026-12-04",
-    "as_of": "2026-12-04"
+    "fetched": "2026-12-07",
+    "as_of": "2026-12-07"
   },
   "fred_US Dollar Index (Broad)": {
     "value": {
@@ -1235,7 +1240,7 @@
       "sig": "Dollar stable -- currency not adding incremental tailwind or headwind today",
       "ma4": null
     },
-    "fetched": "2026-12-04",
-    "as_of": "2026-12-04"
+    "fetched": "2026-12-07",
+    "as_of": "2026-12-07"
   }
 }

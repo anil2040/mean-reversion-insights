@@ -1340,3 +1340,8 @@ overhead not worth it). Ready to implement if a daily JS-rendered source is need
 - No em dashes, no en dashes in Claude responses
 - Windows 11 Home -- never give Mac instructions or shortcuts
 - US stocks primary focus, mean reversion style, NOT interested in FOMO or growth stocks
+### Dec 7 2026: Shiller CAPE moved to Robert Shiller's own data file
+- Problem: multpl.com stopped answering on Nov 24 2026 (it also fails in a home browser, so the site is down, not blocking GitHub). CAPE stayed on the Nov 23 cached value (36.4); after 3 days the cache counts as BAD, so every run since Nov 27 ended with a red X email.
+- Fix (fred.py `_fetch_cape_shiller`): read ie_data.xls from shillerdata.com (its address changes, so the link is read off the page each run), sheet "Data", label row = the row with Date, P and CAPE (row 6 also says "CAPE" but that is the Excess CAPE Yield column). Today's CAPE = latest monthly CAPE's 10-year earnings (E10 = P / CAPE) times the live S&P 500 close from Yahoo. If Yahoo fails, the monthly reading shows with a WARN. Then multpl.com, then the cache, as before. Sanity check: CAPE must be 5 to 80.
+- daily.yml: `xlrd` added to the install line (no trigger change). html_builder.py: source label says Shiller data.
+- Tested on GitHub runners on side branch cape-shiller-test2: CAPE 37.4, 3mo 40.3, 12mo 39.6, green run, MHS CAPE points unchanged (+12). Side branches cape-shiller-test and cape-shiller-test2 can be deleted.

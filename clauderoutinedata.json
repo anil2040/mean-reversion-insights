@@ -1,59 +1,59 @@
 {
-  "date": "2026-12-07",
-  "time_collected_utc": "16:45",
+  "date": "2026-12-08",
+  "time_collected_utc": "16:50",
   "futures": {
-    "sp500":     {"change_pct": -0.7, "direction": "down"},
-    "nasdaq100": {"change_pct": -1.0, "direction": "down"},
-    "dow":       {"change_pct": 0.0, "direction": "flat"},
-    "sentiment": "bearish"
+    "sp500":     {"change_pct": 0.4, "direction": "up"},
+    "nasdaq100": {"change_pct": 0.7, "direction": "up"},
+    "dow":       {"change_pct": 0.1, "direction": "up"},
+    "sentiment": "neutral"
   },
   "etf_pe": {
     "URTH": {"pe_ttm": 22.34, "proxy_for": "MSCI World",
-             "source": "stockanalysis.com (carried forward, search returned no value on 2026-12-07)"},
+             "source": "stockanalysis.com (page copy dated 2026-10-27, no newer value found)"},
     "EFA":  {"pe_ttm": 16.22, "proxy_for": "MSCI EAFE ex-US Developed",
-             "source": "stockanalysis.com (carried forward, search returned no value on 2026-12-07)"}
+             "source": "stockanalysis.com (page copy dated 2026-11-20, no newer value found)"}
   },
   "rates_commodities": {
-    "treasury_10yr_pct": null,
-    "crude_oil_usd": null,
+    "treasury_10yr_pct": 5.00,
+    "crude_oil_usd": 81.09,
     "crude_oil_type": "WTI"
   },
   "macro_events": [
-    "Surprise drop in US November payrolls keeps Fed decision this week in focus",
-    "Federal Reserve policy decision due this week",
-    "Nvidia filing delay and chip stock weakness weigh on tech sentiment"
+    "Fed begins its two-day meeting today; a quarter-point rate hike is widely expected on Wednesday, with a new dot plot",
+    "November CPI report due Thursday, December 10",
+    "Oil down for a fourth session on supply signals despite reported tanker mine strikes in the Strait of Hormuz"
   ],
   "sector_movers": {
     "leading": [
-      {"sector": "Not found",  "change_pct": null, "reason": "No confirmed leading sector found"},
-      {"sector": "Not found",  "change_pct": null, "reason": "No confirmed leading sector found"}
+      {"sector": "Technology",             "change_pct": 1.00, "reason": "Early trading: dip buying in semiconductors and software"},
+      {"sector": "Communication Services", "change_pct": 0.81, "reason": "Early trading: cable and broadband strength (Charter, Comcast)"}
     ],
     "lagging": [
-      {"sector": "Technology", "change_pct": null, "reason": "Chip stocks fell, Nvidia and Tesla dragged ahead of the Fed decision"},
-      {"sector": "Not found",  "change_pct": null, "reason": "No second lagging sector found"}
+      {"sector": "Consumer Discretionary", "change_pct": -0.74, "reason": "Early trading: holiday consumer and high-rate worries"},
+      {"sector": "Consumer Staples",       "change_pct": -0.59, "reason": "Early trading: no specific reason reported"}
     ]
   },
   "global_markets": {
-    "europe": {"index": "STOXX600", "direction": null, "change_pct": null},
-    "asia":   {"index": "Nikkei 225", "direction": null, "change_pct": null}
+    "europe": {"index": "STOXX600", "direction": "up", "change_pct": 0.46},
+    "asia":   {"index": "Nikkei 225", "direction": "up", "change_pct": 0.7}
   },
-  "open_focus": "Traders are focused on the Fed decision later this week after the surprise November jobs drop, with chip stocks and Nvidia leading a tech sell-off.",
+  "open_focus": "Traders are watching Wednesday's Fed decision, especially the dot plot and guidance for 2027, while checking whether the AI trade steadies after two down sessions.",
   "market_prices": {
     "sp500": {
-      "prev_close": null,
-      "current":    null,
-      "change_pct": null,
-      "source_time_et": null
+      "prev_close": 7222.54,
+      "current":    7235.16,
+      "change_pct": 0.17,
+      "source_time_et": "09:31"
     },
     "rut": {
-      "prev_close": null,
+      "prev_close": 2722.83,
       "current":    null,
       "change_pct": null,
       "source_time_et": null
     },
     "vix": {
-      "prev_close": null,
-      "current":    null
+      "prev_close": 23.26,
+      "current":    22.50
     }
   }
 }

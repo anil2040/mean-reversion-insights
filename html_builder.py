@@ -602,7 +602,7 @@ def _build_market_context(fred_data, fg_data, mkt_data, mhs,
         f"CURRENCY:{_ctx('US Dollar Index (Broad)','USD_BROAD')}(Fed_broad_dollar_index_26_currencies_NOT_ICE_DXY,weak_dollar=tailwind_intl_ADRs)\n"
         f"SENTIMENT_CONSUMER:{_ctx('Consumer Sentiment','ConsSent')}(avg~75,<60=stress)\n"
         f"SENTIMENT_MARKET:FG={fg_score}/100({fg_lbl})\n"
-        f"VALUATION:CAPE={cape_val}(USonly,histAvg17x,98thPctileSince1881,src:multpl.com)"
+        f"VALUATION:CAPE={cape_val}(USonly,histAvg17x,98thPctileSince1881,src:Shiller data shillerdata.com)"
         f"|URTH_PE={urth_disp}(MSCIWorldInclUS)"
         f"|EFA_PE={efa_disp}(ExUSdeveloped){erp_ctx}\n"
         f"SCREENS_BOTH(SI_and_MF,strong_convergence):{tlist(two3)}\n"

@@ -542,13 +542,108 @@ def _fetch_yahoo_series(cfg):
             "date": obs.strftime("%b %d %Y"), "obs_date": obs.strftime("%Y-%m-%d"), "sig": sig}
 
 
+def _fetch_cape_shiller(cfg):
+    """
+    Shiller CAPE from Robert Shiller's own data file (ie_data.xls on
+    shillerdata.com, sheet "Data"). Added Dec 7 2026 after multpl.com went dark
+    on Nov 24.
+
+    The file is monthly. CAPE = price / 10-year average real earnings (E10).
+    E10 barely moves within a month, so today's CAPE = E10 x today's S&P 500
+    close (Yahoo ^GSPC), the same method multpl.com used. If Yahoo fails, the
+    latest monthly CAPE from the file is shown with its month date.
+    Raises on any problem so the caller can fall back to multpl / cache.
+    """
+    import xlrd   # only needed here; installed by the workflow
+    label = cfg["label"]
+    hdrs  = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+
+    # 1) The file's address changes with each upload, so read it off the page.
+    page = requests.get("https://shillerdata.com/", headers=hdrs, timeout=20)
+    m = re.search(r'href="([^"]*ie_data\.xls[^"]*)"', page.text)
+    if not m:
+        raise ValueError("ie_data.xls link not found on shillerdata.com")
+    url = m.group(1).replace("&amp;", "&")
+    if url.startswith("//"):
+        url = "https:" + url
+    resp = requests.get(url, headers=hdrs, timeout=30)
+    resp.raise_for_status()
+
+    # 2) Find the header row that has a "CAPE" column, then read the rows below.
+    sh = xlrd.open_workbook(file_contents=resp.content).sheet_by_name("Data")
+    hdr_row = cape_col = None
+    for r in range(min(15, sh.nrows)):
+        cells = [str(c).strip() for c in sh.row_values(r)]
+        # The label row is the one with Date, P and CAPE together (row 6 also
+        # says "CAPE", but that word belongs to the Excess CAPE Yield column).
+        if "CAPE" in cells and "Date" in cells and "P" in cells:
+            hdr_row, cape_col, p_col = r, cells.index("CAPE"), cells.index("P")
+            break
+    if hdr_row is None:
+        raise ValueError("CAPE column not found in ie_data.xls")
+
+    points = []   # (month_date, price, cape)
+    for r in range(hdr_row + 1, sh.nrows):
+        row = sh.row_values(r)
+        d, p, c = row[0], row[p_col], row[cape_col]
+        if not isinstance(d, float) or not isinstance(p, float) or not isinstance(c, float):
+            continue
+        year  = int(d)
+        month = int(round((d - year) * 100))   # 2026.1 means October, 2026.01 January
+        if not 1 <= month <= 12 or c <= 0:
+            continue
+        points.append((date(year, month, 1), p, c))
+    if len(points) < 14:
+        raise ValueError(f"only {len(points)} CAPE rows in ie_data.xls")
+
+    d0, p0, c0 = points[-1]
+    if not 5 <= c0 <= 80:
+        raise ValueError(f"CAPE {c0:.2f} outside 5-80, wrong column?")
+    e10 = p0 / c0
+
+    def months_back(n):
+        k = d0.year * 12 + (d0.month - 1) - n
+        target = date(k // 12, k % 12 + 1, 1)
+        return min(points, key=lambda pt: abs((pt[0] - target).days))[2]
+
+    v3, v12 = months_back(3), months_back(12)
+
+    # 3) Bring it up to today with the live S&P 500 close.
+    v0, obs, note = c0, datetime(d0.year, d0.month, 1, tzinfo=timezone.utc), None
+    try:
+        y = requests.get("https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&range=5d",
+                         headers=_YAHOO_HDRS, timeout=12).json()["chart"]["result"][0]["meta"]
+        spx = float(y["regularMarketPrice"])
+        v0  = spx / e10
+        obs = datetime.fromtimestamp(y.get("regularMarketTime") or time.time(), tz=timezone.utc)
+    except Exception as e:
+        note = f"S&P 500 price unavailable, showing Shiller's {d0.strftime('%b %Y')} reading"
+        print(f"   ⚠️ CAPE: {note} ({str(e)[:40]})")
+
+    dc, dm3, dm12 = f"{v0:.1f}", f"{v3:.1f}", f"{v12:.1f}"
+    trend = "▲" if v0 > v3 + 0.2 else "▼" if v0 < v3 - 0.2 else "→"
+    print(f"   CAPE from Shiller data: file month {d0.strftime('%b %Y')} CAPE {c0:.2f}, "
+          f"E10 {e10:.1f}, today {dc}")
+    row = {**cfg, "current": dc, "mo3": dm3, "mo12": dm12, "trend": trend,
+           "date": obs.strftime("%b %d %Y"), "obs_date": obs.strftime("%Y-%m-%d"),
+           "sig": _insight(label, dc, dm3, dm12, trend)}
+    if note:
+        row["source_note"] = note
+        row["max_age_days"] = 45   # monthly file reading, not a daily one
+    return row
+
+
 def _fetch_cape(cfg):
     """
-    Shiller CAPE from multpl.com's BY-MONTH table (first row = latest reading,
-    then one row per month). 3mo and 12mo are the rows closest to those dates.
-    If the table cannot be read, current comes from the main page and the
-    history columns show N/A (never silently equal to today's value).
+    Shiller CAPE. Order: (1) Shiller's own data file, (2) multpl.com's BY-MONTH
+    table, (3) multpl.com's main page (current only, history N/A). If all fail,
+    the caller's cache fallback shows the last saved value.
     """
+    try:
+        return _fetch_cape_shiller(cfg)
+    except Exception as e:
+        print(f"   ⚠️ CAPE Shiller data failed: {str(e)[:80]} -- trying multpl.com")
+
     label = cfg["label"]
     hdrs  = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
     try:

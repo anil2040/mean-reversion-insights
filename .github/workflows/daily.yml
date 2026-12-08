@@ -94,7 +94,7 @@ jobs:
 
       - name: Install dependencies
         if: steps.gate.outputs.run == 'true'
-        run: pip install requests beautifulsoup4 google-genai anthropic
+        run: pip install requests beautifulsoup4 google-genai anthropic xlrd
 
       - name: Run Mean Reversion Insights
         if: steps.gate.outputs.run == 'true'

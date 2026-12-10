@@ -7,13 +7,13 @@
       "is_index": true,
       "group": "INFLATION",
       "insight": "Headline CPI incl food & energy \u00b7 hist avg ~3%",
-      "current": "4.1%",
-      "mo3": "3.5%",
-      "mo12": "3.5%",
-      "trend": "\u25b2",
-      "date": "Oct 2026",
-      "obs_date": "2026-10-01",
-      "sig": "Broad inflation re-igniting -- input costs rising across sectors, margin compression risk",
+      "current": "3.7%",
+      "mo3": "3.7%",
+      "mo12": "3.7%",
+      "trend": "\u2192",
+      "date": "Nov 2026",
+      "obs_date": "2026-11-01",
+      "sig": "Tracking near historical avg -- not a swing factor today",
       "ma4": null
     },
     "fetched": "2026-12-10",
@@ -31,8 +31,8 @@
       "mo3": "2.8%",
       "mo12": "2.8%",
       "trend": "\u25b2",
-      "date": "Oct 2026",
-      "obs_date": "2026-10-01",
+      "date": "Nov 2026",
+      "obs_date": "2026-11-01",
       "sig": "Re-heating -- service sector inflation erodes real returns and PE expansion",
       "ma4": null
     },
@@ -211,7 +211,7 @@
       "fallback_id": "DCOILWTICO",
       "prefix": "$",
       "insight": "Energy price \u00b7 >$85 = inflation pressure & input cost risk",
-      "current": "$82.0",
+      "current": "$81.7",
       "mo3": "$102.5",
       "mo12": "$58.5",
       "trend": "\u25bc",
@@ -234,7 +234,7 @@
       "prefix": "$",
       "no_pct": true,
       "insight": "Fear/inflation hedge \u00b7 rising+lowVIX = stealth fear signal",
-      "current": "$3,801",
+      "current": "$3,759",
       "mo3": "$4,407",
       "mo12": "$4,255",
       "trend": "\u25bc",
@@ -275,27 +275,27 @@
       "group": "VALUATION",
       "no_pct": true,
       "insight": "Cyclically Adj PE \u00b7 10yr smoothed \u00b7 hist avg 17x \u00b7 ~41 = 2nd highest ever",
-      "current": "37.6",
+      "current": "36.8",
       "mo3": "40.3",
       "mo12": "39.6",
       "trend": "\u25bc",
-      "date": "Dec 09 2026",
-      "obs_date": "2026-12-09",
-      "sig": "121% above hist avg -- top decile of all valuations since 1881; long-term mean reversion case strongly favors ex-US and deep value"
+      "date": "Dec 10 2026",
+      "obs_date": "2026-12-10",
+      "sig": "116% above hist avg -- top decile of all valuations since 1881; long-term mean reversion case strongly favors ex-US and deep value"
     },
     "fetched": "2026-12-10",
     "as_of": "2026-12-10"
   },
   "fear_greed": {
     "value": {
-      "score": 29,
+      "score": 26,
       "label": "Fear",
       "color": "#e97316",
       "signal": "Pessimism elevated -- watch for entry setups",
-      "prev_close": 31,
-      "prev_week": 43,
-      "prev_month": 32,
-      "prev_year": 41,
+      "prev_close": 29,
+      "prev_week": 42,
+      "prev_month": 37,
+      "prev_year": 36,
       "cached": false
     },
     "fetched": "2026-12-10",
@@ -304,25 +304,25 @@
   "market_indicators": {
     "value": {
       "vix": {
-        "value": "20.73",
+        "value": "23.55",
         "label": "CAUTIOUS",
         "color": "#e97316",
         "signal": "\u2192 Slightly elevated -- no broad panic signal",
-        "prev": "21.83"
+        "prev": "20.73"
       },
       "spx": {
-        "value": "7,258",
-        "chg": "+0.01%",
-        "label": "FLAT",
-        "color": "#6b7280",
-        "prev": "7,257"
+        "value": "7,108",
+        "chg": "-2.07%",
+        "label": "SELLOFF",
+        "color": "#c81e1e",
+        "prev": "7,258"
       },
       "rut": {
-        "value": "2,735",
-        "chg": "+0.68%",
-        "label": "UP",
-        "color": "#86c440",
-        "prev": "2,716"
+        "value": "2,679",
+        "chg": "-2.04%",
+        "label": "SELLOFF",
+        "color": "#c81e1e",
+        "prev": "2,735"
       },
       "urth_pe": 22.34,
       "urth_pe_stale": false,
@@ -332,7 +332,7 @@
       "efa_pe_source": "Claude Routine",
       "market_state": "OPEN",
       "market_status_label": "",
-      "pulse": "S&P +0.01% (FLAT) \u00b7 Russell +0.68% (UP) \u00b7 VIX 20.7 (CAUTIOUS) -- indecisive -- focus on individual catalysts"
+      "pulse": "S&P -2.07% (SELLOFF) \u00b7 Russell -2.04% (SELLOFF) \u00b7 VIX 23.6 (CAUTIOUS) -- broad stress -- mean reversion entries emerging"
     },
     "fetched": "2026-12-10",
     "as_of": "2026-12-10"
@@ -1205,14 +1205,14 @@
       "group": "LABOR",
       "no_pct": true,
       "insight": "Weekly initial claims \u00b7 <250K=healthy \u00b7 >300K=stress \u00b7 leads unemployment 6-8wk",
-      "current": "181,000",
+      "current": "193,000",
       "mo3": "207,000",
-      "mo12": "216,000",
+      "mo12": "235,000",
       "trend": "\u25bc",
-      "date": "Nov 28 2026",
-      "obs_date": "2026-11-28",
-      "sig": "4-wk avg: 194,000 | Very tight labor -- consumer spending well supported; wage inflation risk remains",
-      "ma4": 194000
+      "date": "Dec 05 2026",
+      "obs_date": "2026-12-05",
+      "sig": "4-wk avg: 191,750 | Very tight labor -- consumer spending well supported; wage inflation risk remains",
+      "ma4": 191750
     },
     "fetched": "2026-12-10",
     "as_of": "2026-12-10"

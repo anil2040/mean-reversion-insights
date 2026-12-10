@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-09",
-  "time_collected_utc": "16:48",
+  "date": "2026-12-10",
+  "time_collected_utc": "16:44",
   "futures": {
-    "sp500":     {"change_pct": -0.4, "direction": "down"},
-    "nasdaq100": {"change_pct": -0.8, "direction": "down"},
-    "dow":       {"change_pct": -0.4, "direction": "down"},
-    "sentiment": "neutral"
+    "sp500":     {"change_pct": -0.61, "direction": "down"},
+    "nasdaq100": {"change_pct": -0.95, "direction": "down"},
+    "dow":       {"change_pct": -0.74, "direction": "down"},
+    "sentiment": "bearish"
   },
   "etf_pe": {
     "URTH": {"pe_ttm": 22.34, "proxy_for": "MSCI World",
@@ -14,27 +14,27 @@
              "source": "stockanalysis.com (page copy dated 2026-11-21, no newer value found)"}
   },
   "rates_commodities": {
-    "treasury_10yr_pct": 4.98,
-    "crude_oil_usd": 82.42,
+    "treasury_10yr_pct": 4.94,
+    "crude_oil_usd": 82.3,
     "crude_oil_type": "WTI"
   },
   "macro_events": [
-    "Fed decision today (Dec 9); a quarter-point rate hike is priced at about 95% odds, markets watching guidance for 2027",
-    "November CPI report due Thursday, December 10",
-    "November jobs report (Dec 5) was weaker than expected; Nvidia delayed earnings due after the close today"
+    "Fed raised rates 25 bp to 4.00%-4.25% on Dec 9 (unanimous), with the dot plot pointing to more hikes in 2027",
+    "November CPI fell 0.1% m/m and rose 3.7% y/y, in line with forecasts",
+    "Weekly jobless claims also out today; Brent holding near 90 dollars"
   ],
   "sector_movers": {
     "leading": [],
     "lagging": []
   },
   "global_markets": {
-    "europe": {"index": "STOXX600", "direction": null, "change_pct": null},
-    "asia":   {"index": "Nikkei 225", "direction": null, "change_pct": null}
+    "europe": {"index": "STOXX600", "direction": "down", "change_pct": -0.27},
+    "asia":   {"index": "Nikkei 225", "direction": "up", "change_pct": 0.77}
   },
-  "open_focus": "Traders are focused on the Fed decision and guidance today, plus AI trade worries ahead of Nvidia earnings after the close.",
+  "open_focus": "Traders are weighing an in-line November CPI against the Fed's hawkish 2027 rate path, with the 10-year yield near 5% and AI chip stocks in focus after Broadcom and Nvidia news.",
   "market_prices": {
     "sp500": {
-      "prev_close": null,
+      "prev_close": 7258.07,
       "current":    null,
       "change_pct": null,
       "source_time_et": null
@@ -46,7 +46,7 @@
       "source_time_et": null
     },
     "vix": {
-      "prev_close": null,
+      "prev_close": 20.73,
       "current":    null
     }
   }

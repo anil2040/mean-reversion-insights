@@ -1,53 +1,53 @@
 {
-  "date": "2026-12-10",
-  "time_collected_utc": "16:44",
+  "date": "2026-12-11",
+  "time_collected_utc": "16:35",
   "futures": {
-    "sp500":     {"change_pct": -0.61, "direction": "down"},
-    "nasdaq100": {"change_pct": -0.95, "direction": "down"},
-    "dow":       {"change_pct": -0.74, "direction": "down"},
+    "sp500":     {"change_pct": -0.65, "direction": "down"},
+    "nasdaq100": {"change_pct": -0.99, "direction": "down"},
+    "dow":       {"change_pct": -0.52, "direction": "down"},
     "sentiment": "bearish"
   },
   "etf_pe": {
     "URTH": {"pe_ttm": 22.34, "proxy_for": "MSCI World",
              "source": "stockanalysis.com (page copy dated 2026-10-27, no newer value found)"},
     "EFA":  {"pe_ttm": 16.22, "proxy_for": "MSCI EAFE ex-US Developed",
-             "source": "stockanalysis.com (page copy dated 2026-11-21, no newer value found)"}
+             "source": "stockanalysis.com (page copy dated 2026-11-21; iShares shows P/E 19.05 as of 2026-12-10, basis not stated)"}
   },
   "rates_commodities": {
-    "treasury_10yr_pct": 4.94,
-    "crude_oil_usd": 82.3,
+    "treasury_10yr_pct": 4.87,
+    "crude_oil_usd": 76.66,
     "crude_oil_type": "WTI"
   },
   "macro_events": [
-    "Fed raised rates 25 bp to 4.00%-4.25% on Dec 9 (unanimous), with the dot plot pointing to more hikes in 2027",
-    "November CPI fell 0.1% m/m and rose 3.7% y/y, in line with forecasts",
-    "Weekly jobless claims also out today; Brent holding near 90 dollars"
+    "Fed raised rates 25 bp to 4.00%-4.25% on Dec 9 (12-0), with officials signaling two more hikes in 2027; Goolsbee, Waller and Cook speak today",
+    "November CPI rose 3.7% y/y (in line) and fell 0.1% m/m on an 8.6% drop in gasoline",
+    "Oil down about 6% (WTI near 76 dollars, Brent near 85) on hopes of easing Iran tensions after the House passed a resolution to end US military involvement; government funding expires tonight pending a Senate stopgap vote"
   ],
   "sector_movers": {
     "leading": [],
     "lagging": []
   },
   "global_markets": {
-    "europe": {"index": "STOXX600", "direction": "down", "change_pct": -0.27},
-    "asia":   {"index": "Nikkei 225", "direction": "up", "change_pct": 0.77}
+    "europe": {"index": "STOXX600", "direction": "down", "change_pct": -1.6},
+    "asia":   {"index": "Nikkei 225", "direction": "down", "change_pct": -3.76}
   },
-  "open_focus": "Traders are weighing an in-line November CPI against the Fed's hawkish 2027 rate path, with the 10-year yield near 5% and AI chip stocks in focus after Broadcom and Nvidia news.",
+  "open_focus": "Traders are weighing a hawkish Fed rate path and AI financing worries after Thursday's 3% rout, with a sharp oil drop on Iran de-escalation hopes providing the main offset.",
   "market_prices": {
     "sp500": {
-      "prev_close": 7258.07,
-      "current":    null,
-      "change_pct": null,
-      "source_time_et": null
+      "prev_close": 7046.57,
+      "current":    7122.24,
+      "change_pct": 1.07,
+      "source_time_et": "11:32"
     },
     "rut": {
-      "prev_close": null,
-      "current":    null,
-      "change_pct": null,
-      "source_time_et": null
+      "prev_close": 2653.03,
+      "current":    2663.74,
+      "change_pct": 0.40,
+      "source_time_et": "11:32"
     },
     "vix": {
-      "prev_close": 20.73,
-      "current":    null
+      "prev_close": 26.23,
+      "current":    23.76
     }
   }
 }

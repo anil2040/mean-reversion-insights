@@ -167,12 +167,12 @@
       "is_index": false,
       "group": "CREDIT",
       "insight": "Junk bond premium \u00b7 <3%=calm \u00b7 >6%=credit fear/stress",
-      "current": "3.65%",
-      "mo3": "2.71%",
-      "mo12": "2.88%",
+      "current": "3.76%",
+      "mo3": "2.70%",
+      "mo12": "2.91%",
       "trend": "\u25b2",
-      "date": "Dec 09 2026",
-      "obs_date": "2026-12-09",
+      "date": "Dec 10 2026",
+      "obs_date": "2026-12-10",
       "sig": "Near normal range -- credit not flashing a directional macro signal today",
       "ma4": null
     },
@@ -211,7 +211,7 @@
       "fallback_id": "DCOILWTICO",
       "prefix": "$",
       "insight": "Energy price \u00b7 >$85 = inflation pressure & input cost risk",
-      "current": "$78.2",
+      "current": "$76.7",
       "mo3": "$100.1",
       "mo12": "$59.3",
       "trend": "\u25bc",
@@ -234,7 +234,7 @@
       "prefix": "$",
       "no_pct": true,
       "insight": "Fear/inflation hedge \u00b7 rising+lowVIX = stealth fear signal",
-      "current": "$3,744",
+      "current": "$3,742",
       "mo3": "$4,409",
       "mo12": "$4,275",
       "trend": "\u25bc",
@@ -275,23 +275,23 @@
       "group": "VALUATION",
       "no_pct": true,
       "insight": "Cyclically Adj PE \u00b7 10yr smoothed \u00b7 hist avg 17x \u00b7 ~41 = 2nd highest ever",
-      "current": "36.5",
+      "current": "36.9",
       "mo3": "40.3",
       "mo12": "39.6",
       "trend": "\u25bc",
-      "date": "Dec 10 2026",
-      "obs_date": "2026-12-10",
-      "sig": "115% above hist avg -- top decile of all valuations since 1881; long-term mean reversion case strongly favors ex-US and deep value"
+      "date": "Dec 11 2026",
+      "obs_date": "2026-12-11",
+      "sig": "117% above hist avg -- top decile of all valuations since 1881; long-term mean reversion case strongly favors ex-US and deep value"
     },
     "fetched": "2026-12-11",
     "as_of": "2026-12-11"
   },
   "fear_greed": {
     "value": {
-      "score": 24,
-      "label": "Extreme Fear",
-      "color": "#c81e1e",
-      "signal": "Historically strong buying opportunity for mean reversion",
+      "score": 25,
+      "label": "Fear",
+      "color": "#e97316",
+      "signal": "Pessimism elevated -- watch for entry setups",
       "prev_close": 24,
       "prev_week": 34,
       "prev_month": 36,
@@ -304,25 +304,25 @@
   "market_indicators": {
     "value": {
       "vix": {
-        "value": "27.39",
-        "label": "FEARFUL",
-        "color": "#c81e1e",
-        "signal": "\u26a0\ufe0f Elevated fear -- watch for entry points",
+        "value": "23.71",
+        "label": "CAUTIOUS",
+        "color": "#e97316",
+        "signal": "\u2192 Slightly elevated -- no broad panic signal",
         "prev": "26.23"
       },
       "spx": {
-        "value": "7,047",
-        "chg": "-2.91%",
-        "label": "SELLOFF",
-        "color": "#c81e1e",
-        "prev": "7,258"
+        "value": "7,120",
+        "chg": "+1.04%",
+        "label": "RALLY",
+        "color": "#057a55",
+        "prev": "7,047"
       },
       "rut": {
-        "value": "2,653",
-        "chg": "-2.99%",
-        "label": "SELLOFF",
-        "color": "#c81e1e",
-        "prev": "2,735"
+        "value": "2,664",
+        "chg": "+0.42%",
+        "label": "UP",
+        "color": "#86c440",
+        "prev": "2,653"
       },
       "urth_pe": 22.34,
       "urth_pe_stale": false,
@@ -332,7 +332,7 @@
       "efa_pe_source": "Claude Routine",
       "market_state": "OPEN",
       "market_status_label": "",
-      "pulse": "S&P -2.91% (SELLOFF) \u00b7 Russell -2.99% (SELLOFF) \u00b7 VIX 27.4 (FEARFUL) -- broad stress -- mean reversion entries emerging"
+      "pulse": "S&P +1.04% (RALLY) \u00b7 Russell +0.42% (UP) \u00b7 VIX 23.7 (CAUTIOUS) -- broad strength -- be selective"
     },
     "fetched": "2026-12-11",
     "as_of": "2026-12-11"
@@ -1197,7 +1197,7 @@
     },
     {
       "date": "2026-12-11",
-      "score": 66,
+      "score": 74,
       "label": "OVERHEATED"
     }
   ],

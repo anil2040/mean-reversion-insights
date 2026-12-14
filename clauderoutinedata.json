@@ -1,53 +1,59 @@
 {
-  "date": "2026-12-11",
-  "time_collected_utc": "16:35",
+  "date": "2026-12-14",
+  "time_collected_utc": "16:41",
   "futures": {
-    "sp500":     {"change_pct": -0.65, "direction": "down"},
-    "nasdaq100": {"change_pct": -0.99, "direction": "down"},
-    "dow":       {"change_pct": -0.52, "direction": "down"},
-    "sentiment": "bearish"
+    "sp500":     {"change_pct": 0.40, "direction": "up"},
+    "nasdaq100": {"change_pct": 0.21, "direction": "up"},
+    "dow":       {"change_pct": 0.44, "direction": "up"},
+    "sentiment": "bullish"
   },
   "etf_pe": {
     "URTH": {"pe_ttm": 22.34, "proxy_for": "MSCI World",
              "source": "stockanalysis.com (page copy dated 2026-10-27, no newer value found)"},
     "EFA":  {"pe_ttm": 16.22, "proxy_for": "MSCI EAFE ex-US Developed",
-             "source": "stockanalysis.com (page copy dated 2026-11-21; iShares shows P/E 19.05 as of 2026-12-10, basis not stated)"}
+             "source": "stockanalysis.com (page copy dated 2026-11-21; iShares shows P/E 18.94 as of 2026-12-11, basis not stated)"}
   },
   "rates_commodities": {
-    "treasury_10yr_pct": 4.87,
-    "crude_oil_usd": 76.66,
+    "treasury_10yr_pct": 4.89,
+    "crude_oil_usd": 78.17,
     "crude_oil_type": "WTI"
   },
   "macro_events": [
-    "Fed raised rates 25 bp to 4.00%-4.25% on Dec 9 (12-0), with officials signaling two more hikes in 2027; Goolsbee, Waller and Cook speak today",
-    "November CPI rose 3.7% y/y (in line) and fell 0.1% m/m on an 8.6% drop in gasoline",
-    "Oil down about 6% (WTI near 76 dollars, Brent near 85) on hopes of easing Iran tensions after the House passed a resolution to end US military involvement; government funding expires tonight pending a Senate stopgap vote"
+    "Fed raised rates 25 bp to 4.00%-4.25% on Dec 9 and signaled at least two more hikes in 2027; St. Louis Fed's Musalem struck a hawkish tone today",
+    "Oil rebounded from four-month lows on renewed Middle East attack risk, with WTI near 78 dollars and Brent near 85",
+    "G20 meeting in Miami with a Trump-Xi dinner at Mar-a-Lago on Tuesday; PPI and November retail sales are due this week"
   ],
   "sector_movers": {
-    "leading": [],
-    "lagging": []
+    "leading": [
+      {"sector": "Utilities",  "change_pct": 1.01, "reason": "AI data center power demand theme"},
+      {"sector": "Technology", "change_pct": 0.99, "reason": "Oracle up ahead of earnings, Broadcom higher"}
+    ],
+    "lagging": [
+      {"sector": "Materials", "change_pct": -0.39, "reason": "Newmont down sharply"},
+      {"sector": "Energy",    "change_pct": -0.37, "reason": "SLB weakness despite firmer oil"}
+    ]
   },
   "global_markets": {
-    "europe": {"index": "STOXX600", "direction": "down", "change_pct": -1.6},
-    "asia":   {"index": "Nikkei 225", "direction": "down", "change_pct": -3.76}
+    "europe": {"index": "STOXX600", "direction": "up", "change_pct": 0.10},
+    "asia":   {"index": "Nikkei 225", "direction": "up", "change_pct": 1.94}
   },
-  "open_focus": "Traders are weighing a hawkish Fed rate path and AI financing worries after Thursday's 3% rout, with a sharp oil drop on Iran de-escalation hopes providing the main offset.",
+  "open_focus": "Traders are watching Oracle's results after the close as a test of AI spending and financing, against a backdrop of a hawkish Fed rate path.",
   "market_prices": {
     "sp500": {
-      "prev_close": 7046.57,
-      "current":    7122.24,
-      "change_pct": 1.07,
-      "source_time_et": "11:32"
+      "prev_close": 7066.17,
+      "current":    7092.54,
+      "change_pct": 0.37,
+      "source_time_et": "11:00"
     },
     "rut": {
-      "prev_close": 2653.03,
-      "current":    2663.74,
-      "change_pct": 0.40,
-      "source_time_et": "11:32"
+      "prev_close": 2646.16,
+      "current":    2653.60,
+      "change_pct": 0.28,
+      "source_time_et": "11:00"
     },
     "vix": {
-      "prev_close": 26.23,
-      "current":    23.76
+      "prev_close": 23.25,
+      "current":    22.00
     }
   }
 }

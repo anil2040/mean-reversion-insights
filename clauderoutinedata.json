@@ -1,59 +1,59 @@
 {
-  "date": "2026-12-14",
-  "time_collected_utc": "16:41",
+  "date": "2026-12-15",
+  "time_collected_utc": "16:45",
   "futures": {
     "sp500":     {"change_pct": 0.40, "direction": "up"},
-    "nasdaq100": {"change_pct": 0.21, "direction": "up"},
-    "dow":       {"change_pct": 0.44, "direction": "up"},
-    "sentiment": "bullish"
+    "nasdaq100": {"change_pct": 0.50, "direction": "up"},
+    "dow":       {"change_pct": 0.20, "direction": "up"},
+    "sentiment": "neutral"
   },
   "etf_pe": {
     "URTH": {"pe_ttm": 22.34, "proxy_for": "MSCI World",
              "source": "stockanalysis.com (page copy dated 2026-10-27, no newer value found)"},
     "EFA":  {"pe_ttm": 16.22, "proxy_for": "MSCI EAFE ex-US Developed",
-             "source": "stockanalysis.com (page copy dated 2026-11-21; iShares shows P/E 18.94 as of 2026-12-11, basis not stated)"}
+             "source": "stockanalysis.com (page copy dated 2026-11-21, no newer value found)"}
   },
   "rates_commodities": {
-    "treasury_10yr_pct": 4.89,
-    "crude_oil_usd": 78.17,
+    "treasury_10yr_pct": 4.86,
+    "crude_oil_usd": 77.52,
     "crude_oil_type": "WTI"
   },
   "macro_events": [
-    "Fed raised rates 25 bp to 4.00%-4.25% on Dec 9 and signaled at least two more hikes in 2027; St. Louis Fed's Musalem struck a hawkish tone today",
-    "Oil rebounded from four-month lows on renewed Middle East attack risk, with WTI near 78 dollars and Brent near 85",
-    "G20 meeting in Miami with a Trump-Xi dinner at Mar-a-Lago on Tuesday; PPI and November retail sales are due this week"
+    "Fed raised rates 25 bp to 4.00%-4.25% on Dec 9 and projections imply at least two more hikes in 2027; markets price good odds of another move in January",
+    "November PPI released 8:30 ET: headline reported lower on energy while core ran hotter than expected, keeping Fed hike bets alive",
+    "AI spending doubts weigh on sentiment after Oracle results (revenue beat, heavy negative free cash flow); Nvidia China shipment pause hit European tech and banks"
   ],
   "sector_movers": {
     "leading": [
-      {"sector": "Utilities",  "change_pct": 1.01, "reason": "AI data center power demand theme"},
-      {"sector": "Technology", "change_pct": 0.99, "reason": "Oracle up ahead of earnings, Broadcom higher"}
+      {"sector": "Technology", "change_pct": null, "reason": "Oracle revenue beat lifted AI names premarket (percent move not verified)"},
+      {"sector": "Communication Services", "change_pct": null, "reason": "Rebound after Monday selloff (percent move not verified)"}
     ],
     "lagging": [
-      {"sector": "Materials", "change_pct": -0.39, "reason": "Newmont down sharply"},
-      {"sector": "Energy",    "change_pct": -0.37, "reason": "SLB weakness despite firmer oil"}
+      {"sector": "Health Care", "change_pct": null, "reason": "Bristol-Myers fell 8% on failed Phase 3 trial, Pfizer weak (percent move not verified)"},
+      {"sector": "Financials", "change_pct": null, "reason": "Banks extended weakness after Monday slide (percent move not verified)"}
     ]
   },
   "global_markets": {
-    "europe": {"index": "STOXX600", "direction": "up", "change_pct": 0.10},
-    "asia":   {"index": "Nikkei 225", "direction": "up", "change_pct": 1.94}
+    "europe": {"index": "STOXX600", "direction": "down", "change_pct": -0.70},
+    "asia":   {"index": "Nikkei 225", "direction": "down", "change_pct": -1.10}
   },
-  "open_focus": "Traders are watching Oracle's results after the close as a test of AI spending and financing, against a backdrop of a hawkish Fed rate path.",
+  "open_focus": "Traders are focused on the November PPI print and its read-through for Fed hike odds, alongside AI-capex doubts after Oracle's results.",
   "market_prices": {
     "sp500": {
-      "prev_close": 7066.17,
-      "current":    7092.54,
-      "change_pct": 0.37,
-      "source_time_et": "11:00"
+      "prev_close": 6984.58,
+      "current":    null,
+      "change_pct": null,
+      "source_time_et": "09:36"
     },
     "rut": {
-      "prev_close": 2646.16,
-      "current":    2653.60,
-      "change_pct": 0.28,
-      "source_time_et": "11:00"
+      "prev_close": 2620.58,
+      "current":    null,
+      "change_pct": null,
+      "source_time_et": "09:36"
     },
     "vix": {
-      "prev_close": 23.25,
-      "current":    22.00
+      "prev_close": 24.61,
+      "current":    23.63
     }
   }
 }

@@ -266,6 +266,12 @@ def _format_routine_block(routine_data, routine_fresh):
     """
     if not routine_data:
         return ""
+    # Dec 16 2026: the lean routine writes only date, time and ETF P/E. Futures, rates,
+    # macro events, sectors and global markets now come from FRED, Yahoo and the
+    # newsletters, so skip this block instead of sending a page of N/A lines.
+    if not any(k in routine_data for k in ("futures", "macro_events", "sector_movers",
+                                           "global_markets", "open_focus")):
+        return ""
 
     freshness_note = (
         "" if routine_fresh

@@ -15,7 +15,8 @@
 #   2. BACKUP SCHEDULE, weekdays 18:17 UTC (12:17 PM MDT in summer, 11:17 AM MST in
 #      winter; GitHub schedules are UTC only, so this time is after the 9:30 AM routine
 #      in both seasons, and the page is still built before the 2:00 PM close). It is for days
-#      when the routine did not run. It does nothing if today's page was already built.
+#      when the routine did not run. It does nothing if today's page was already built,
+#      or if GitHub starts it before 11 AM Boise (late start that slid into the next morning).
 #      GitHub may start it late; that is acceptable for a backup.
 #
 #   3. MANUAL: the "Run workflow" button on the Actions tab. Always runs.
@@ -77,6 +78,15 @@ jobs:
             if [ "$LAST_DAY" = "$TODAY" ]; then
               RUN=false
               echo "Today's page already exists, nothing to do."
+            fi
+            # GitHub often starts this schedule many hours late, so it can land the next
+            # morning before the 9:30 AM routine and build a page from yesterday's data.
+            # Before 11 AM Boise the routine has not had its chance yet: skip.
+            # (10# forces base 10, so hours 08 and 09 are not read as octal.)
+            HOUR=$(TZ=America/Boise date +%H)
+            if [ "$RUN" = "true" ] && [ $((10#$HOUR)) -lt 11 ]; then
+              RUN=false
+              echo "Backup schedule started at ${HOUR}h Boise, before the 9:30 AM routine window. Skipping."
             fi
           fi
           echo "Event=$EVENT -> run=$RUN"

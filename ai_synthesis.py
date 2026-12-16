@@ -435,7 +435,6 @@ def synthesize_with_ai(ej_text, cnbc_text, yahoo_text,
     news_sources = [
         ("WSJ MARKETS A.M.",    wsj_text),
         ("AXIOS MARKETS",       axios_text),
-        ("CNBC MORNING SQUAWK", cnbc_text),
         ("YAHOO MORNING BRIEF", yahoo_text),
         ("GOLDMAN SACHS BRIEFINGS", goldman_text),
         ("YARDENI QUICKTAKES",  yardeni_text),

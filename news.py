@@ -5,7 +5,6 @@
 #
 # PUBLIC FUNCTIONS (called by main.py). Each returns text + a meta dict:
 #   scrape_edward_jones()         -> (text, meta)
-#   fetch_cnbc_email()            -> (text, meta)
 #   fetch_yahoo_morning_brief()   -> (brief_text, calendar_text, meta)
 #   fetch_wsj_email()             -> (text, meta)   WSJ Markets A.M.   (optional source)
 #   fetch_axios_email()           -> (text, meta)   Axios Markets      (optional source)
@@ -659,38 +658,6 @@ def _extract_calendar(body_text):
 
 def _C(pattern, flags=0):
     return re.compile(pattern, flags)
-
-
-def fetch_cnbc_email():
-    """
-    Returns (CNBC Morning Squawk text, meta).
-    Keeps the market line and the five numbered items. Drops the greeting, futures
-    labels, "The Daily Dividend" and everything after it (credits, ads, footer).
-    """
-    text, meta = _fetch_email_raw(
-        "morningsquawk@response.cnbc.com", "CNBC Morning Squawk",
-        char_limit=None,
-    )
-    if text:
-        drop = re.compile(
-            r"^(VIEW IN BROWSER|\||CNBC NEWSLETTERS|Data as of .*|Think a friend.*|Share|this link|"
-            r"with them to sign up\.|DOW|S&P 500|NASDAQ 100|FUTURES|[+-]?\d+\.\d+%)$",
-            re.IGNORECASE)
-        text = "\n".join(ln for ln in text.splitlines() if not drop.match(ln.strip()))
-        text, info = _extract_sections(
-            text,
-            start_pats=[(_C(r"^S&P 500 futures"), 0),
-                        (_C(r"five key things", re.I), 0),
-                        (_C(r"^1\.\s"), 0)],
-            end_pats=[_C(r"^The Daily Dividend"), _C(r"contributed to this report", re.I),
-                      _C(r"Morning Squawk recommends", re.I)],
-            drop_lines=[_C(r"^Follow live market updates", re.I),
-                        _C(r"^Watch live on CNBC", re.I),
-                        _C(r"^SEE IT IN CONTEXT", re.I)],
-        )
-        _receipt("CNBC Morning Squawk", text, info)
-        meta.update(info)
-    return text, meta
 
 
 def fetch_yahoo_morning_brief():

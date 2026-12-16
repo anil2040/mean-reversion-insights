@@ -75,7 +75,7 @@ import health as hl
 from fred    import fetch_fred_data, FRED_SERIES, _empty_row as _fred_empty_row
 from market  import (fetch_market_indicators, compute_mhs, PE_CONFIG, PE_LAST_UPDATED)
 from screens import (fetch_superinvestor_buys, fetch_magic_formula)
-from news    import (scrape_edward_jones, fetch_cnbc_email,
+from news    import (scrape_edward_jones,
                      fetch_yahoo_morning_brief, fetch_wsj_email,
                      fetch_axios_email, fetch_yardeni_email, fetch_goldman_email,
                      fetch_mcclellan_email, close_mail)
@@ -519,9 +519,9 @@ def _wrap_news():
     ej_text, metas["ej"] = r if r else ("", {"status": "error", "detail": "Edward Jones crashed"})
     _news_log("Edward Jones", ej_text, metas["ej"])
 
-    r = safe("CNBC", fetch_cnbc_email)
-    cnbc_text, metas["cnbc"] = r if r else ("", {"status": "error", "detail": "CNBC crashed"})
-    _news_log("CNBC Morning Squawk", cnbc_text, metas["cnbc"])
+    # CNBC Morning Squawk removed Dec 16 2026: the newsletter's last edition was Dec 4 2026.
+    # cnbc_text stays "" so the function signatures downstream do not change.
+    cnbc_text = ""
 
     r = safe("Yahoo Brief", fetch_yahoo_morning_brief)
     yahoo_text, yahoo_cal, metas["yahoo"] = r if r else ("", "", {"status": "error",
@@ -563,7 +563,6 @@ def _collect_health(today, fred_data, routine_data, routine_fresh, commit,
     items.append(hl.check_13f(screen_meta["si"], len(si), today))
     items.append(hl.check_screen("Magic Formula", screen_meta["mf"], len(mf), today))
     items.append(hl.check_news("Edward Jones", news_metas["ej"]))
-    items.append(hl.check_news("CNBC Morning Squawk", news_metas["cnbc"]))
     items.append(hl.check_news("Yahoo Morning Brief", news_metas["yahoo"]))
     items.append(hl.check_news("WSJ Markets A.M.", news_metas["wsj"]))
     items.append(hl.check_news("Axios Markets", news_metas["axios"]))

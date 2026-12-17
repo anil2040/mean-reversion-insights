@@ -1,59 +1,8 @@
 {
-  "date": "2026-12-16",
-  "time_collected_utc": "16:34",
-  "futures": {
-    "sp500":     {"change_pct": 0.60, "direction": "up"},
-    "nasdaq100": {"change_pct": 1.00, "direction": "up"},
-    "dow":       {"change_pct": 0.16, "direction": "up"},
-    "sentiment": "neutral"
-  },
+  "date": "2026-12-17",
+  "time_collected_utc": "15:10",
   "etf_pe": {
-    "URTH": {"pe_ttm": 22.34, "proxy_for": "MSCI World",
-             "source": "stockanalysis.com (page copy dated 2026-10-27, no newer value found)"},
-    "EFA":  {"pe_ttm": 16.22, "proxy_for": "MSCI EAFE ex-US Developed",
-             "source": "stockanalysis.com (page copy dated 2026-11-21, no newer value found)"}
-  },
-  "rates_commodities": {
-    "treasury_10yr_pct": 4.86,
-    "crude_oil_usd": 77.36,
-    "crude_oil_type": "WTI"
-  },
-  "macro_events": [
-    "November retail sales were flat (0.0% m/m, in line), ex-autos 0.0% vs -0.1% expected, and the control group rose 0.7% vs 0.4% expected",
-    "Fed raised rates 25 bp to 4.00%-4.25% on Dec 9, and sticky inflation in Tuesday's PPI keeps expectations of further hikes alive",
-    "Oil rebounded from four-month lows after an unexpected U.S. crude inventory draw, against ongoing oversupply concerns"
-  ],
-  "sector_movers": {
-    "leading": [
-      {"sector": "Technology", "change_pct": 1.22, "reason": "AI and chip rebound after Tuesday's selloff (XLK, about 11:00 ET)"},
-      {"sector": "Financials", "change_pct": 0.23, "reason": "Modest rebound, no specific catalyst reported (XLF, about 11:00 ET)"}
-    ],
-    "lagging": [
-      {"sector": "Communication Services", "change_pct": -0.66, "reason": "Leadership concentrated in tech, no specific catalyst reported (XLC, about 11:00 ET)"},
-      {"sector": "Consumer Discretionary", "change_pct": -0.53, "reason": "Weakness outside tech, no specific catalyst reported (XLY, about 11:00 ET)"}
-    ]
-  },
-  "global_markets": {
-    "europe": {"index": "STOXX600", "direction": "down", "change_pct": -0.60},
-    "asia":   {"index": "Nikkei 225", "direction": "down", "change_pct": -0.22}
-  },
-  "open_focus": "Traders are watching whether the AI and chip-led rebound can hold after Tuesday's selloff while sticky inflation and the prospect of more Fed rate hikes weigh on the broader market.",
-  "market_prices": {
-    "sp500": {
-      "prev_close": 6893.46,
-      "current":    6896.55,
-      "change_pct": 0.04,
-      "source_time_et": "11:05"
-    },
-    "rut": {
-      "prev_close": 2585.56,
-      "current":    2579.81,
-      "change_pct": -0.22,
-      "source_time_et": "10:32"
-    },
-    "vix": {
-      "prev_close": 25.39,
-      "current":    25.21
-    }
+    "URTH": {"pe_ttm": null, "proxy_for": "MSCI World", "source": "stockanalysis.com"},
+    "EFA":  {"pe_ttm": null, "proxy_for": "MSCI EAFE ex-US Developed", "source": "stockanalysis.com"}
   }
 }

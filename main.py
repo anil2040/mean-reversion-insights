@@ -558,7 +558,7 @@ def _collect_health(today, fred_data, routine_data, routine_fresh, commit,
     items += hl.check_routine(routine_data, routine_fresh, commit["label"] if commit else None)
     items.append(hl.check_market(mkt_cached, mkt_data.get("cached_date", "")))
     items += hl.check_pe_sanity(mkt_data, PE_CONFIG, PE_LAST_UPDATED.strftime("%b %d"))
-    items += hl.check_pe_age(routine_data, PE_STALE_DAYS, PE_ALARM_DAYS, today)
+    items += hl.check_pe_age(mkt_data, PE_STALE_DAYS, PE_ALARM_DAYS, today)
     items.append(hl.check_sentiment(fg_data))
     items += hl.check_indicators(fred_data, today)
     items += hl.check_rate_crosscheck(fred_data, routine_data, routine_fresh)

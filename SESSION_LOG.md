@@ -155,18 +155,22 @@ value is expected behaviour when CAPE hasn't moved in 3 months due to 10yr smoot
 - Do NOT try to add ISM PMI again without a confirmed working FRED series ID.
 
 **ETF PE (URTH/EFA) -- 3-priority system:**
-- Priority 0: Claude Routine JSON (clauderoutinedata.json). Since Dec 18 2026 the routine reads the iShares fund
-  pages once a week (Mondays, or any day the saved number is over 7 days old or the last check failed) and carries
-  the numbers forward on other days. Each entry has "as_of" (the iShares date). Page shows "iShares Dec 17" under
-  each P/E; amber "update needed" after 21 days (PE_STALE_DAYS), red health item + red run + GitHub email after
-  35 days (PE_ALARM_DAYS). Files without as_of still work (no age check).
-- Priority 1: iShares fund characteristics CSV (free, no auth, "P/E Ratio" row)
-- Priority 2: PE_CONFIG dict in market.py (hardcoded quarterly fallback)
+- Priority 1 (since Dec 18 2026): market.py reads the iShares fund pages directly every run (_fetch_ishares_pe:
+  webqc-datapoint="fundamentalsAndRisk-priceEarnings" and its "as of" date; fund name checked in the page title;
+  5 to 60 sanity range). Tested from GitHub runners: 6 of 6 reads OK.
+- Priority 2: Claude Routine JSON (clauderoutinedata.json). The routine reads the iShares pages once a week (Mondays,
+  or any day the saved number is over 7 days old or the last check failed) and carries the numbers forward. Each entry
+  has "as_of". Kept as an independent backup (iShares blocked GitHub runners in Sep 2026). Review in late Jan 2027:
+  if the direct read never failed, the routine can drop its fetch and only push the trigger file.
+- Page shows "iShares Dec 17" (date of the number shown). Health: amber when the iShares page could not be read;
+  amber "update needed" after 21 days (PE_STALE_DAYS); red + red run + GitHub email after 35 days (PE_ALARM_DAYS).
+- Priority 3: PE_CONFIG dict in market.py (hardcoded fallback)
   Shows amber "UPDATE NEEDED" warning if >90 days stale.
 - Yahoo v8/v10 broken for ETFs since mid-2026. etf.com/etfdb.com blocked by Cloudflare.
 - Current PE_CONFIG values: URTH=23.49x, EFA=18.31x (iShares, Dec 17 2026)
-- iShares CSV (priority 1) is broken from GitHub as of Dec 18 2026: URTH returns no P/E row, EFA had the wrong
-  product ID (239727; EFA is 239623, fixed). Left in place as a free extra try.
+- The old iShares .ajax CSV links stopped returning the P/E (Dec 2026) and were replaced by the page read.
+- Yahoo's own ETF P/E (yfinance trailingPE: URTH 20.36, EFA 16.30 on Dec 18) is a different measure; do not mix it
+  with iShares. Yahoo ETF prices do work from GitHub.
 
 **Claude Routine -- TWO separate routines:**
 
@@ -517,7 +521,7 @@ mhs_history:          [{date, score, label}, ...] -- up to 252 entries, appended
   Real Haiku cost from the Anthropic dashboard: $0.008 to $0.015 per run. Sep 30 9:02 PM run: $0.0065 (3,501 in + 608 out).
 - TEST ON THE WORKFLOW'S PYTHON (3.13 since Oct 1 2026; was 3.11). The Sep 30 outage came from testing on a newer Python
   than the workflow used (3.11 forbids backslashes inside f-string {...}). Keep the laptop and the workflow on the same version.
-- ROUTINE = SEARCH ONLY: the Claude Code routine environment blocks page fetching (proxy allowlist; every fetch fails).
+- (OUTDATED since Dec 18 2026: the routine's web-fetch agent opens the iShares pages fine.) ROUTINE = SEARCH ONLY: the Claude Code routine environment blocks page fetching (proxy allowlist; every fetch fails).
   Only web SEARCH works. Never write routine instructions that open URLs. Old instructions finished in ~1 minute by
   using only searches; a version that told it to open Yahoo/CNBC/MarketWatch/iShares pages took 12 minutes and
   produced 21 failed fetches. Routine instructions are the ORIGINAL ones restored Sep 30 plus small fixes (S&P INDEX wording,
@@ -1360,3 +1364,4 @@ overhead not worth it). Ready to implement if a daily JS-rendered source is need
 - Anil's decisions: use iShares; check once a week (Mondays) and carry the number forward, since index P/E moves slowly and 2 to 3 weeks old is fine; tell him when it breaks; stay on Haiku 5.5.
 - Routine "Daily Market Warmup" (scheduled task, weekdays 8:10 AM Boise, Haiku 5.5): new prompt. Pulls main first, reads the last file, fetches iShares only on Mondays or when the saved number is over 7 days old or the last check failed, validates (fund name, 5 to 60, as_of within 7 days), keeps the old numbers on failure, writes "as_of" and a "pe_check" block, sends a phone notification on failure, and always pushes.
 - Code: market.py (PE_CONFIG 23.49 / 18.31 Dec 17, EFA CSV product ID 239623, reads as_of, PE_STALE_DAYS 21, PE_ALARM_DAYS 35), health.py (check_pe_age), main.py (calls it), html_builder.py ("iShares Dec 17" under each P/E). Shadow test old vs new on 5 scenarios: only the intended differences.
+- Later the same day (Anil: keep it simple; daily is fine): tested on side branch pe-source-test that GitHub runners can read the iShares pages directly (6 of 6), so market.py now reads iShares every run as priority 1, the routine's weekly number is priority 2 and PE_CONFIG priority 3. Price-adjusting a weekly number with Yahoo prices was considered and dropped (not needed with a daily official number). Shadow test on GitHub, old vs new on the same data: identical page today; simulated iShares failures fall back as designed with amber/red warnings.

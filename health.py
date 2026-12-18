@@ -177,38 +177,36 @@ def check_pe_sanity(mkt_data, pe_config, pe_ref_date, tolerance=0.12):
     return out
 
 
-def check_pe_age(routine_data, stale_days, alarm_days, today=None):
+def check_pe_age(mkt_data, stale_days, alarm_days, today=None):
     """
-    The routine reads iShares once a week and carries the P/E forward.
-    Amber when the iShares "as_of" date is older than stale_days,
-    red (and the run turns red, so GitHub emails) when older than alarm_days.
-    Also amber when the routine says this week's iShares check failed.
+    The pipeline reads the iShares page every run; the routine's weekly check
+    and PE_CONFIG are backups. Amber when the iShares page could not be read
+    today, or when the number shown is older than stale_days; red (and the run
+    turns red, so GitHub emails) when it is older than alarm_days.
     """
     from market import pe_age_days
-    out    = []
-    etf_pe = (routine_data or {}).get("etf_pe", {})
+    out = []
     for tk in ("URTH", "EFA"):
-        entry = etf_pe.get(tk, {}) or {}
-        as_of = entry.get("as_of")
+        src   = (mkt_data or {}).get(tk.lower() + "_pe_source", "") or ""
+        as_of = (mkt_data or {}).get(tk.lower() + "_pe_asof")
         age   = pe_age_days(as_of, today)
-        if age is None or entry.get("pe_ttm") is None:
+        if (mkt_data or {}).get(tk.lower() + "_pe") is None:
+            continue
+        if src and not src.startswith("iShares (live"):
+            out.append(item(f"{tk} P/E source", WARN,
+                            f"iShares page could not be read today; showing {src}", as_of or ""))
+        if age is None:
             continue
         if age > alarm_days:
             out.append(item(f"{tk} P/E", BAD,
-                            f"iShares number is {age} days old (as of {as_of}); "
-                            f"the weekly check has not worked for over {alarm_days} days",
+                            f"P/E shown is {age} days old (as of {as_of}); "
+                            f"no iShares source has worked for over {alarm_days} days",
                             as_of, notify=True))
         elif age > stale_days:
             out.append(item(f"{tk} P/E", WARN,
-                            f"iShares number is {age} days old (as of {as_of}); "
-                            f"the weekly check will retry each day until it works",
+                            f"P/E shown is {age} days old (as of {as_of}); "
+                            f"retried every run until iShares answers",
                             as_of))
-    chk = (routine_data or {}).get("pe_check", {}) or {}
-    if str(chk.get("status", "")).startswith("failed"):
-        out.append(item("iShares P/E check", WARN,
-                        f"weekly check failed on {chk.get('date', '?')} ({chk.get('status')}); "
-                        f"showing the last good numbers",
-                        chk.get("date", "")))
     return out
 
 

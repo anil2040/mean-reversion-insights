@@ -1369,9 +1369,9 @@ def build_html(briefing, ai_failed, ej_text, cnbc_text, yahoo_text,
                    else "ELEVATED"          if cape_num >= 30 else "MODERATE")
     _pe_flag = {i["source"]: i for i in health
                 if i["source"] in ("URTH P/E", "EFA P/E") and i["level"] != hl.OK}
-    # "iShares, Dec 17" under each P/E, from the as_of date the weekly routine check writes
+    # "iShares Dec 17" under each P/E: the as-of date of the number shown
     def _pe_asof(tk):
-        a = (((routine_data or {}).get("etf_pe") or {}).get(tk) or {}).get("as_of")
+        a = mkt_data.get(tk.lower() + "_pe_asof")
         try:
             return " · iShares " + datetime.strptime(str(a), "%Y-%m-%d").strftime("%b %d").replace(" 0", " ")
         except (TypeError, ValueError):

@@ -67,17 +67,11 @@ PE_CONFIG = {
 PE_STALE_DAYS = 21   # older than this: amber "update needed" badge on the page
 PE_ALARM_DAYS = 35   # older than this: red health item, run turns red, GitHub emails
 
-# iShares fund characteristics CSV URLs
-# Return a short CSV with rows like: "P/E Ratio","23.14"
-ISHARES_CSV_URLS = {
-    "URTH": (
-        "https://www.ishares.com/us/products/239696/ISHARES-MSCI-WORLD-ETF"
-        "/1467271812596.ajax?fileType=csv&fileName=URTH_fund&dataType=fund"
-    ),
-    "EFA": (
-        "https://www.ishares.com/us/products/239623/ISHARES-MSCI-EAFE-ETF"
-        "/1467271812596.ajax?fileType=csv&fileName=EFA_fund&dataType=fund"
-    ),
+# iShares fund pages (the old .ajax CSV links stopped returning the P/E in Dec 2026).
+# (page URL, fund name that must appear in the page title)
+ISHARES_PAGE_URLS = {
+    "URTH": ("https://www.ishares.com/us/products/239696/ishares-msci-world-etf", "iShares MSCI World ETF"),
+    "EFA":  ("https://www.ishares.com/us/products/239623/ishares-msci-eafe-etf",  "iShares MSCI EAFE ETF"),
 }
 
 # ============================================================
@@ -148,77 +142,87 @@ def pe_age_days(as_of, today=None):
 # ISHARES PE FETCHERS -- priority 1
 # ============================================================
 
-def _parse_ishares_csv_pe(csv_text):
+def _parse_ishares_page_pe(page, fund_name):
     """
-    Parse P/E ratio from iShares fund characteristics CSV.
-    Looks for a line starting with 'P/E Ratio' and returns the float.
-    Returns None if row is missing or unparseable.
+    Read the P/E and its as-of date from an iShares fund page (tested from
+    GitHub runners Dec 18 2026). The page shows them in the Portfolio
+    Characteristics box:
+      webqc-datapoint="fundamentalsAndRisk-priceEarnings">23.49<
+      data-id="fundamentalsAndRisk-priceEarnings-asOf">as of Dec 17, 2026
+    Returns (pe_float, as_of 'YYYY-MM-DD') or (None, reason_str).
     """
-    for line in csv_text.splitlines():
-        if re.match(r'^["\s]*P/E Ratio', line, re.IGNORECASE):
-            parts = line.split(",")
-            if len(parts) >= 2:
-                val = re.sub(r"[^0-9.]", "", parts[-1])
-                if val:
-                    try:
-                        return float(val)
-                    except ValueError:
-                        pass
-    return None
+    title = re.search(r"<title>([^<]*)</title>", page)
+    if not title or fund_name.lower() not in title.group(1).lower():
+        return None, "fund name not found on page"
+    m = re.search(r'webqc-datapoint="fundamentalsAndRisk-priceEarnings">\s*([0-9]+(?:\.[0-9]+)?)\s*<', page)
+    if not m:
+        return None, "P/E not found on page"
+    pe = float(m.group(1))
+    if not 5 <= pe <= 60:
+        return None, f"P/E {pe} outside 5 to 60"
+    a = page.find('fundamentalsAndRisk-priceEarnings-asOf"')
+    near = re.sub(r"<[^>]*>", " ", page[a:a + 400]) if a >= 0 else ""
+    d = re.search(r"as of\s+([A-Z][a-z]{2})\s+(\d{1,2}),\s+(\d{4})", near)
+    if not d:
+        return None, "as-of date not found on page"
+    as_of = datetime.strptime(" ".join(d.groups()), "%b %d %Y").date().isoformat()
+    return pe, as_of
 
 def _fetch_ishares_pe(ticker):
     """
-    Try to fetch live PE from iShares fund characteristics CSV.
-    Returns (pe_float, source_str) or (None, reason_str).
+    Read the live P/E straight from the iShares fund page.
+    Returns (pe_float, source_str, as_of) or (None, reason_str, None).
     """
-    url = ISHARES_CSV_URLS.get(ticker)
+    url, fund_name = ISHARES_PAGE_URLS.get(ticker, (None, None))
     if not url:
-        return None, "no CSV URL configured"
+        return None, "no iShares page configured", None
     try:
         hdrs = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-            "Accept":     "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-            "Referer":    "https://www.ishares.com/",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+            "Accept":     "text/html,application/xhtml+xml",
+            "Accept-Language": "en-US,en;q=0.9",
         }
-        resp = requests.get(url, headers=hdrs, timeout=12)
+        resp = requests.get(url, headers=hdrs, timeout=20)
         if resp.status_code != 200:
-            return None, f"HTTP {resp.status_code}"
-        pe = _parse_ishares_csv_pe(resp.text)
+            return None, f"iShares page HTTP {resp.status_code}", None
+        pe, as_of = _parse_ishares_page_pe(resp.text, fund_name)
         if pe is None:
-            return None, "P/E row not found in CSV"
-        return pe, "iShares CSV (live)"
+            return None, as_of, None
+        return pe, "iShares (live, as of " + as_of + ")", as_of
     except Exception as e:
-        return None, str(e)[:60]
+        return None, str(e)[:60], None
 
 def _yq_pe(ticker, routine_data=None):
     """
-    Return (pe_float, is_stale_bool, source_str) for URTH and EFA.
-    Priority 0: Claude Routine JSON (fresh = today)
-    Priority 1: iShares CSV (live)
-    Priority 2: PE_CONFIG (hardcoded quarterly fallback)
-    is_stale only applies to the PE_CONFIG fallback path.
+    Return (pe_float, is_stale_bool, source_str, as_of) for URTH and EFA.
+    Priority 1: iShares fund page, read live by this code every run
+    Priority 2: Claude Routine JSON (the routine's weekly iShares check, carried forward)
+    Priority 3: PE_CONFIG (hardcoded fallback)
+    is_stale = the number is older than PE_STALE_DAYS (PE_CONFIG: older than 90 days).
     """
-    # Priority 0: Claude Routine
+    # Priority 1: iShares page, live
+    pe_live, source, as_of = _fetch_ishares_pe(ticker)
+    if pe_live is not None:
+        print(f"  ✅ {ticker} PE from iShares page: {pe_live:.2f}x (as of {as_of})")
+        return pe_live, False, source, as_of
+    print(f"  ⚠️ {ticker} PE iShares page failed ({source}) -- trying Claude Routine")
+
+    # Priority 2: Claude Routine (weekly check)
     if routine_data:
         pe_routine, src_routine, age = _routine_pe(ticker, routine_data)
         if pe_routine is not None:
             print(f"  ✅ {ticker} PE from Claude Routine: {pe_routine:.2f}x ({src_routine})")
-            return pe_routine, (age is not None and age > PE_STALE_DAYS), src_routine
-        else:
-            print(f"  ℹ️ {ticker} PE routine miss ({src_routine}) -- trying iShares CSV")
+            r_as_of = ((routine_data.get("etf_pe") or {}).get(ticker) or {}).get("as_of")
+            return pe_routine, (age is not None and age > PE_STALE_DAYS), src_routine, r_as_of
+        print(f"  ℹ️ {ticker} PE routine miss ({src_routine})")
 
-    # Priority 1: iShares CSV
-    pe_live, source = _fetch_ishares_pe(ticker)
-    if pe_live is not None:
-        return pe_live, False, source
-
-    # Priority 2: PE_CONFIG hardcoded fallback
-    print(f"  ⚠️ {ticker} PE live fetch failed ({source}) -- using PE_CONFIG fallback")
+    # Priority 3: PE_CONFIG hardcoded fallback
+    print(f"  ⚠️ {ticker} PE using PE_CONFIG fallback")
     cfg = PE_CONFIG.get(ticker)
     if not cfg:
-        return None, False, "not configured"
+        return None, False, "not configured", None
     days_stale = (date.today() - PE_LAST_UPDATED).days
-    return cfg["pe"], (days_stale > 90), f"PE_CONFIG ({PE_LAST_UPDATED})"
+    return cfg["pe"], (days_stale > 90), f"PE_CONFIG ({PE_LAST_UPDATED})", PE_LAST_UPDATED.isoformat()
 
 # ============================================================
 # YAHOO FINANCE PRICE FETCHER
@@ -279,7 +283,7 @@ def fetch_market_indicators(routine_data=None):
     """
     Fetch SPX, RUT, VIX in parallel via Yahoo Finance v8.
     Market state is taken from SPX (authoritative), NOT VIX.
-    PE priority: Claude Routine -> iShares CSV -> PE_CONFIG fallback.
+    PE priority: iShares page (live) -> Claude Routine (weekly) -> PE_CONFIG fallback.
     routine_data: loaded clauderoutinedata.json dict (or None/empty if unavailable).
     """
     if routine_data is None:
@@ -309,15 +313,17 @@ def fetch_market_indicators(routine_data=None):
         sp, spr, sc, ss  = fs.result(timeout=15)  # ss = SPX market state (authoritative)
         rp, rpr, rc, _   = fr.result(timeout=15)
 
-        urth_pe, urth_stale, urth_src = _yq_pe("URTH", routine_data)
-        efa_pe,  efa_stale,  efa_src  = _yq_pe("EFA",  routine_data)
+        urth_pe, urth_stale, urth_src, urth_asof = _yq_pe("URTH", routine_data)
+        efa_pe,  efa_stale,  efa_src,  efa_asof  = _yq_pe("EFA",  routine_data)
 
         res["urth_pe"]        = urth_pe
         res["urth_pe_stale"]  = urth_stale
         res["urth_pe_source"] = urth_src
+        res["urth_pe_asof"]   = urth_asof
         res["efa_pe"]         = efa_pe
         res["efa_pe_stale"]   = efa_stale
         res["efa_pe_source"]  = efa_src
+        res["efa_pe_asof"]    = efa_asof
 
         # Use SPX marketState as the single source of truth
         state_map    = {"REGULAR": "OPEN", "PRE": "PRE", "POST": "POST", "CLOSED": "CLOSED"}

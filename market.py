@@ -53,14 +53,19 @@ import requests
 # Claude Routine is unavailable.
 # Check: iShares product page > Fund Characteristics > P/E Ratio
 # URTH: https://www.ishares.com/us/products/239696
-# EFA:  https://www.ishares.com/us/products/239727
+# EFA:  https://www.ishares.com/us/products/239623
 
-PE_LAST_UPDATED = date(2026, 9, 10)
+PE_LAST_UPDATED = date(2026, 12, 17)
 
 PE_CONFIG = {
-    "URTH": {"pe": 22.57, "label": "iShares MSCI World ETF"},
-    "EFA":  {"pe": 18.35, "label": "iShares MSCI EAFE ETF"},
+    "URTH": {"pe": 23.49, "label": "iShares MSCI World ETF"},
+    "EFA":  {"pe": 18.31, "label": "iShares MSCI EAFE ETF"},
 }
+
+# The routine reads iShares once a week (Mondays) and carries the number
+# forward on other days. "as_of" in clauderoutinedata.json is the iShares date.
+PE_STALE_DAYS = 21   # older than this: amber "update needed" badge on the page
+PE_ALARM_DAYS = 35   # older than this: red health item, run turns red, GitHub emails
 
 # iShares fund characteristics CSV URLs
 # Return a short CSV with rows like: "P/E Ratio","23.14"
@@ -70,7 +75,7 @@ ISHARES_CSV_URLS = {
         "/1467271812596.ajax?fileType=csv&fileName=URTH_fund&dataType=fund"
     ),
     "EFA": (
-        "https://www.ishares.com/us/products/239727/ISHARES-MSCI-EAFE-ETF"
+        "https://www.ishares.com/us/products/239623/ISHARES-MSCI-EAFE-ETF"
         "/1467271812596.ajax?fileType=csv&fileName=EFA_fund&dataType=fund"
     ),
 }
@@ -106,24 +111,38 @@ def _vix_sig(v):
 
 def _routine_pe(ticker, routine_data):
     """
-    Extract PE from clauderoutinedata.json if present and fresh.
-    Returns (pe_float, source_str) or (None, reason_str).
-    routine_data is the loaded dict; freshness already checked in main.py.
+    Extract PE from clauderoutinedata.json if present.
+    Returns (pe_float, source_str, age_days) or (None, reason_str, None).
+    age_days = days since the iShares "as_of" date (None if the file has no as_of).
     """
     if not routine_data:
-        return None, "no routine data"
+        return None, "no routine data", None
     etf_pe = routine_data.get("etf_pe", {})
     entry  = etf_pe.get(ticker, {})
     pe_val = entry.get("pe_ttm")
     if pe_val is None:
-        return None, f"no {ticker} in routine etf_pe"
+        return None, f"no {ticker} in routine etf_pe", None
     try:
         pe = float(pe_val)
         if pe <= 0:
-            return None, f"routine {ticker} PE is zero or negative"
-        return pe, "Claude Routine"
+            return None, f"routine {ticker} PE is zero or negative", None
     except (ValueError, TypeError) as e:
-        return None, f"routine {ticker} PE parse error: {e}"
+        return None, f"routine {ticker} PE parse error: {e}", None
+    age = pe_age_days(entry.get("as_of"))
+    src = "Claude Routine"
+    if age is not None:
+        src = "Claude Routine (iShares, as of " + str(entry.get("as_of")) + ")"
+    return pe, src, age
+
+def pe_age_days(as_of, today=None):
+    """Days between an 'YYYY-MM-DD' as_of string and today. None if missing or unreadable."""
+    if not as_of:
+        return None
+    try:
+        d = datetime.strptime(str(as_of), "%Y-%m-%d").date()
+    except ValueError:
+        return None
+    return ((today or date.today()) - d).days
 
 # ============================================================
 # ISHARES PE FETCHERS -- priority 1
@@ -181,10 +200,10 @@ def _yq_pe(ticker, routine_data=None):
     """
     # Priority 0: Claude Routine
     if routine_data:
-        pe_routine, src_routine = _routine_pe(ticker, routine_data)
+        pe_routine, src_routine, age = _routine_pe(ticker, routine_data)
         if pe_routine is not None:
             print(f"  ✅ {ticker} PE from Claude Routine: {pe_routine:.2f}x ({src_routine})")
-            return pe_routine, False, src_routine
+            return pe_routine, (age is not None and age > PE_STALE_DAYS), src_routine
         else:
             print(f"  ℹ️ {ticker} PE routine miss ({src_routine}) -- trying iShares CSV")
 

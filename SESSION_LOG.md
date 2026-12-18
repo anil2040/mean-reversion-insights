@@ -155,13 +155,18 @@ value is expected behaviour when CAPE hasn't moved in 3 months due to 10yr smoot
 - Do NOT try to add ISM PMI again without a confirmed working FRED series ID.
 
 **ETF PE (URTH/EFA) -- 3-priority system:**
-- Priority 0: Claude Routine JSON (clauderoutinedata.json, fresh = today's date).
-  Source label shows "Claude Routine" with no timestamp. Fresh whenever the routine ran today (the pipeline now starts from its push).
+- Priority 0: Claude Routine JSON (clauderoutinedata.json). Since Dec 18 2026 the routine reads the iShares fund
+  pages once a week (Mondays, or any day the saved number is over 7 days old or the last check failed) and carries
+  the numbers forward on other days. Each entry has "as_of" (the iShares date). Page shows "iShares Dec 17" under
+  each P/E; amber "update needed" after 21 days (PE_STALE_DAYS), red health item + red run + GitHub email after
+  35 days (PE_ALARM_DAYS). Files without as_of still work (no age check).
 - Priority 1: iShares fund characteristics CSV (free, no auth, "P/E Ratio" row)
 - Priority 2: PE_CONFIG dict in market.py (hardcoded quarterly fallback)
   Shows amber "UPDATE NEEDED" warning if >90 days stale.
 - Yahoo v8/v10 broken for ETFs since mid-2026. etf.com/etfdb.com blocked by Cloudflare.
-- Current PE_CONFIG values: URTH=22.57x, EFA=18.35x (Sep 10 2026)
+- Current PE_CONFIG values: URTH=23.49x, EFA=18.31x (iShares, Dec 17 2026)
+- iShares CSV (priority 1) is broken from GitHub as of Dec 18 2026: URTH returns no P/E row, EFA had the wrong
+  product ID (239727; EFA is 239623, fixed). Left in place as a free extra try.
 
 **Claude Routine -- TWO separate routines:**
 
@@ -1349,3 +1354,9 @@ overhead not worth it). Ready to implement if a daily JS-rendered source is need
 - CNBC Morning Squawk: last edition Dec 4 2026 (CNBC's own archive stops there; a new "briefing-room" pre-market post appears in the same slot from Dec 16). Every run since Dec 5 showed HEALTH BAD and a red X. Anil picked option A: remove it (WSJ, Axios, Yahoo Brief, Edward Jones and Yardeni already cover the pre-market headlines). Removed from news.py (fetch_cnbc_email), main.py (fetch and health line; cnbc_text stays "" so signatures do not change) and the AI prompt list in ai_synthesis.py.
 - Claude Routine "stale" alarm: the 18:17 UTC backup schedule starts many hours late on GitHub (Dec 10 12:39 AM, Dec 11 2:15 AM, Dec 12 2:35 AM, Dec 15 6:57 AM, Dec 16 1:34 AM Boise), lands before that day's 9:30 AM routine and builds a page from yesterday's routine data, plus one wasted Haiku call. Fix on branch backup-gate-fix (workflow trigger change, so pull request per CLAUDE.md rule 6): a schedule run that starts before 11 AM Boise skips. Real miss: no routine commit on Fri Dec 12.
 - Lean routine (Anil's go, Dec 16): Daily Market Warmup now collects only URTH and EFA P/E (2 searches) on Claude Haiku 5.5 and still pushes clauderoutinedata.json to start the build. Prices come from Yahoo (page fallback), 10Y from FRED, oil from Yahoo, news from the newsletters. Sector movers dropped (Anil). ai_synthesis.py skips the routine block when the lean file has no narrative fields.
+### Dec 18 2026: P/E source moved to iShares, weekly check with carry-forward
+- Problem: from Dec 4 to Dec 16 the routine pushed URTH 22.34 / EFA 16.22 every day. Those are stockanalysis.com copies from Oct 27 and Nov 21 (search and fetch both return old copies). Dec 17 and Dec 18 morning: search snippets had no numbers, so nulls; both code fallbacks then failed (iShares CSV: URTH no P/E row, EFA 404 from a wrong product ID) and the page showed the Sep 10 PE_CONFIG numbers (22.6 / 18.4). A manual run at 18:10 UTC pushed 20.69 / 16.74 and Gemini gave 20.13 / 16.48; neither matches any source we could check.
+- Checked source: iShares fund pages, "P/E Ratio" in Portfolio Characteristics, as of Dec 17 2026: URTH 23.49, EFA 18.31. iShares and stockanalysis measure P/E differently, so do not mix them.
+- Anil's decisions: use iShares; check once a week (Mondays) and carry the number forward, since index P/E moves slowly and 2 to 3 weeks old is fine; tell him when it breaks; stay on Haiku 5.5.
+- Routine "Daily Market Warmup" (scheduled task, weekdays 8:10 AM Boise, Haiku 5.5): new prompt. Pulls main first, reads the last file, fetches iShares only on Mondays or when the saved number is over 7 days old or the last check failed, validates (fund name, 5 to 60, as_of within 7 days), keeps the old numbers on failure, writes "as_of" and a "pe_check" block, sends a phone notification on failure, and always pushes.
+- Code: market.py (PE_CONFIG 23.49 / 18.31 Dec 17, EFA CSV product ID 239623, reads as_of, PE_STALE_DAYS 21, PE_ALARM_DAYS 35), health.py (check_pe_age), main.py (calls it), html_builder.py ("iShares Dec 17" under each P/E). Shadow test old vs new on 5 scenarios: only the intended differences.

@@ -73,7 +73,8 @@ import requests
 from timeutil import now_mt, to_mt
 import health as hl
 from fred    import fetch_fred_data, FRED_SERIES, _empty_row as _fred_empty_row
-from market  import (fetch_market_indicators, compute_mhs, PE_CONFIG, PE_LAST_UPDATED)
+from market  import (fetch_market_indicators, compute_mhs, PE_CONFIG, PE_LAST_UPDATED,
+                     PE_STALE_DAYS, PE_ALARM_DAYS)
 from screens import (fetch_superinvestor_buys, fetch_magic_formula)
 from news    import (scrape_edward_jones,
                      fetch_yahoo_morning_brief, fetch_wsj_email,
@@ -557,6 +558,7 @@ def _collect_health(today, fred_data, routine_data, routine_fresh, commit,
     items += hl.check_routine(routine_data, routine_fresh, commit["label"] if commit else None)
     items.append(hl.check_market(mkt_cached, mkt_data.get("cached_date", "")))
     items += hl.check_pe_sanity(mkt_data, PE_CONFIG, PE_LAST_UPDATED.strftime("%b %d"))
+    items += hl.check_pe_age(routine_data, PE_STALE_DAYS, PE_ALARM_DAYS, today)
     items.append(hl.check_sentiment(fg_data))
     items += hl.check_indicators(fred_data, today)
     items += hl.check_rate_crosscheck(fred_data, routine_data, routine_fresh)

@@ -56,7 +56,7 @@
 
 import re
 import time
-from datetime import timedelta
+from datetime import timedelta, datetime
 
 from timeutil import now_mt as _now_mt
 import health as hl
@@ -1369,6 +1369,14 @@ def build_html(briefing, ai_failed, ej_text, cnbc_text, yahoo_text,
                    else "ELEVATED"          if cape_num >= 30 else "MODERATE")
     _pe_flag = {i["source"]: i for i in health
                 if i["source"] in ("URTH P/E", "EFA P/E") and i["level"] != hl.OK}
+    # "iShares, Dec 17" under each P/E, from the as_of date the weekly routine check writes
+    def _pe_asof(tk):
+        a = (((routine_data or {}).get("etf_pe") or {}).get(tk) or {}).get("as_of")
+        try:
+            return " · iShares " + datetime.strptime(str(a), "%Y-%m-%d").strftime("%b %d").replace(" 0", " ")
+        except (TypeError, ValueError):
+            return ""
+    urth_asof, efa_asof = _pe_asof("URTH"), _pe_asof("EFA")
     urth_note   = (_warn_badge("update needed") if urth_stale
                    else _warn_badge("verify source") if "URTH P/E" in _pe_flag else "")
     efa_note    = (_warn_badge("update needed") if efa_stale
@@ -1455,14 +1463,14 @@ def build_html(briefing, ai_failed, ej_text, cnbc_text, yahoo_text,
       <div style="font-size:.58rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;
                   color:#059669;margin-bottom:4px;">MSCI World P/E (URTH)</div>
       <div style="font-size:1.8rem;font-weight:800;color:#059669;">{urth_disp}{urth_note}</div>
-      <div style="font-size:.63rem;color:#6b7280;margin-top:3px;">incl ~70% US · trailing PE</div>
+      <div style="font-size:.63rem;color:#6b7280;margin-top:3px;">incl ~70% US · trailing PE{urth_asof}</div>
       <div style="font-size:.6rem;color:#059669;margin-top:2px;font-weight:600;">GLOBAL BLEND</div>
     </div>
     <div style="text-align:center;padding:10px;background:#eff6ff;border-radius:8px;border:1px solid #bfdbfe;">
       <div style="font-size:.58rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;
                   color:#1a56db;margin-bottom:4px;">ex-US Dev. P/E (EFA)</div>
       <div style="font-size:1.8rem;font-weight:800;color:#057a55;">{efa_disp}{efa_note}</div>
-      <div style="font-size:.63rem;color:#6b7280;margin-top:3px;">Europe/Japan/Aus · trailing PE</div>
+      <div style="font-size:.63rem;color:#6b7280;margin-top:3px;">Europe/Japan/Aus · trailing PE{efa_asof}</div>
       <div style="font-size:.6rem;color:#057a55;margin-top:2px;font-weight:600;">{efa_tag}</div>
     </div>
   </div>

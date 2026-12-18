@@ -167,12 +167,12 @@
       "is_index": false,
       "group": "CREDIT",
       "insight": "Junk bond premium \u00b7 <3%=calm \u00b7 >6%=credit fear/stress",
-      "current": "3.89%",
+      "current": "3.71%",
       "mo3": "2.70%",
-      "mo12": "2.95%",
+      "mo12": "2.90%",
       "trend": "\u25b2",
-      "date": "Dec 16 2026",
-      "obs_date": "2026-12-16",
+      "date": "Dec 17 2026",
+      "obs_date": "2026-12-17",
       "sig": "Near normal range -- credit not flashing a directional macro signal today",
       "ma4": null
     },
@@ -234,7 +234,7 @@
       "prefix": "$",
       "no_pct": true,
       "insight": "Fear/inflation hedge \u00b7 rising+lowVIX = stealth fear signal",
-      "current": "$3,648",
+      "current": "$3,677",
       "mo3": "$4,425",
       "mo12": "$4,218",
       "trend": "\u25bc",
@@ -254,12 +254,12 @@
       "group": "SENTIMENT_FRED",
       "no_pct": true,
       "insight": "U of Michigan 0-100 \u00b7 avg ~75 \u00b7 <60 = consumer stress",
-      "current": "48.0",
-      "mo3": "55.2",
-      "mo12": "53.6",
+      "current": "51.5",
+      "mo3": "51.7",
+      "mo12": "51.0",
       "trend": "\u25bc",
-      "date": "Oct 2026",
-      "obs_date": "2026-10-01",
+      "date": "Nov 2026",
+      "obs_date": "2026-11-01",
       "sig": "Consumer deeply pessimistic -- spending contraction risk; watch retail and discretionary sectors",
       "ma4": null
     },
@@ -275,20 +275,20 @@
       "group": "VALUATION",
       "no_pct": true,
       "insight": "Cyclically Adj PE \u00b7 10yr smoothed \u00b7 hist avg 17x \u00b7 ~41 = 2nd highest ever",
-      "current": "37.4",
+      "current": "37.7",
       "mo3": "40.3",
       "mo12": "39.6",
       "trend": "\u25bc",
       "date": "Dec 18 2026",
       "obs_date": "2026-12-18",
-      "sig": "120% above hist avg -- top decile of all valuations since 1881; long-term mean reversion case strongly favors ex-US and deep value"
+      "sig": "122% above hist avg -- top decile of all valuations since 1881; long-term mean reversion case strongly favors ex-US and deep value"
     },
     "fetched": "2026-12-18",
     "as_of": "2026-12-18"
   },
   "fear_greed": {
     "value": {
-      "score": 40,
+      "score": 41,
       "label": "Fear",
       "color": "#e97316",
       "signal": "Pessimism elevated -- watch for entry setups",
@@ -304,35 +304,35 @@
   "market_indicators": {
     "value": {
       "vix": {
-        "value": "19.71",
+        "value": "18.35",
         "label": "NORMAL",
         "color": "#6b7280",
         "signal": "\u2192 Normal -- market calm, no stress signal",
         "prev": "20.38"
       },
       "spx": {
-        "value": "7,220",
-        "chg": "+0.32%",
-        "label": "UP",
-        "color": "#86c440",
+        "value": "7,291",
+        "chg": "+1.31%",
+        "label": "RALLY",
+        "color": "#057a55",
         "prev": "7,197"
       },
       "rut": {
-        "value": "2,679",
-        "chg": "+0.42%",
+        "value": "2,689",
+        "chg": "+0.79%",
         "label": "UP",
         "color": "#86c440",
         "prev": "2,668"
       },
-      "urth_pe": 22.57,
-      "urth_pe_stale": true,
-      "urth_pe_source": "PE_CONFIG (2026-09-10)",
-      "efa_pe": 18.35,
-      "efa_pe_stale": true,
-      "efa_pe_source": "PE_CONFIG (2026-09-10)",
+      "urth_pe": 20.69,
+      "urth_pe_stale": false,
+      "urth_pe_source": "Claude Routine",
+      "efa_pe": 16.74,
+      "efa_pe_stale": false,
+      "efa_pe_source": "Claude Routine",
       "market_state": "OPEN",
       "market_status_label": "",
-      "pulse": "S&P +0.32% (UP) \u00b7 Russell +0.42% (UP) \u00b7 VIX 19.7 (NORMAL) -- broad strength -- be selective"
+      "pulse": "S&P +1.31% (RALLY) \u00b7 Russell +0.79% (UP) \u00b7 VIX 18.4 (NORMAL) -- broad strength -- be selective"
     },
     "fetched": "2026-12-18",
     "as_of": "2026-12-18"

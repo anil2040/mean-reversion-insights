@@ -1,8 +1,8 @@
 {
   "date": "2026-12-18",
-  "time_collected_utc": "15:10",
+  "time_collected_utc": "18:10",
   "etf_pe": {
-    "URTH": {"pe_ttm": null, "proxy_for": "MSCI World", "source": "stockanalysis.com"},
-    "EFA":  {"pe_ttm": null, "proxy_for": "MSCI EAFE ex-US Developed", "source": "stockanalysis.com"}
+    "URTH": {"pe_ttm": 20.69, "proxy_for": "MSCI World", "source": "stockanalysis.com"},
+    "EFA":  {"pe_ttm": 16.74, "proxy_for": "MSCI EAFE ex-US Developed", "source": "stockanalysis.com"}
   }
 }

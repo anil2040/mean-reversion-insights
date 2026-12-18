@@ -234,7 +234,7 @@
       "prefix": "$",
       "no_pct": true,
       "insight": "Fear/inflation hedge \u00b7 rising+lowVIX = stealth fear signal",
-      "current": "$3,677",
+      "current": "$3,675",
       "mo3": "$4,425",
       "mo12": "$4,218",
       "trend": "\u25bc",
@@ -275,7 +275,7 @@
       "group": "VALUATION",
       "no_pct": true,
       "insight": "Cyclically Adj PE \u00b7 10yr smoothed \u00b7 hist avg 17x \u00b7 ~41 = 2nd highest ever",
-      "current": "37.7",
+      "current": "37.8",
       "mo3": "40.3",
       "mo12": "39.6",
       "trend": "\u25bc",
@@ -304,15 +304,15 @@
   "market_indicators": {
     "value": {
       "vix": {
-        "value": "18.35",
+        "value": "18.13",
         "label": "NORMAL",
         "color": "#6b7280",
         "signal": "\u2192 Normal -- market calm, no stress signal",
         "prev": "20.38"
       },
       "spx": {
-        "value": "7,291",
-        "chg": "+1.31%",
+        "value": "7,295",
+        "chg": "+1.37%",
         "label": "RALLY",
         "color": "#057a55",
         "prev": "7,197"
@@ -324,15 +324,15 @@
         "color": "#86c440",
         "prev": "2,668"
       },
-      "urth_pe": 20.69,
+      "urth_pe": 23.49,
       "urth_pe_stale": false,
-      "urth_pe_source": "Claude Routine",
-      "efa_pe": 16.74,
+      "urth_pe_source": "Claude Routine (iShares, as of 2026-12-17)",
+      "efa_pe": 18.31,
       "efa_pe_stale": false,
-      "efa_pe_source": "Claude Routine",
+      "efa_pe_source": "Claude Routine (iShares, as of 2026-12-17)",
       "market_state": "OPEN",
       "market_status_label": "",
-      "pulse": "S&P +1.31% (RALLY) \u00b7 Russell +0.79% (UP) \u00b7 VIX 18.4 (NORMAL) -- broad strength -- be selective"
+      "pulse": "S&P +1.37% (RALLY) \u00b7 Russell +0.79% (UP) \u00b7 VIX 18.1 (NORMAL) -- broad strength -- be selective"
     },
     "fetched": "2026-12-18",
     "as_of": "2026-12-18"

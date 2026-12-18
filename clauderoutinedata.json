@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "time_collected_utc": "15:10",
   "etf_pe": {
     "URTH": {"pe_ttm": null, "proxy_for": "MSCI World", "source": "stockanalysis.com"},

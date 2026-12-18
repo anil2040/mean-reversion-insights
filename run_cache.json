@@ -16,8 +16,8 @@
       "sig": "Tracking near historical avg -- not a swing factor today",
       "ma4": null
     },
-    "fetched": "2026-12-17",
-    "as_of": "2026-12-17"
+    "fetched": "2026-12-18",
+    "as_of": "2026-12-18"
   },
   "fred_Core CPI": {
     "value": {
@@ -36,8 +36,8 @@
       "sig": "Re-heating -- service sector inflation erodes real returns and PE expansion",
       "ma4": null
     },
-    "fetched": "2026-12-17",
-    "as_of": "2026-12-17"
+    "fetched": "2026-12-18",
+    "as_of": "2026-12-18"
   },
   "fred_PCE Inflation": {
     "value": {
@@ -56,8 +56,8 @@
       "sig": "Fed's own preferred gauge well above target -- gap between Wall St optimism and reality",
       "ma4": null
     },
-    "fetched": "2026-12-17",
-    "as_of": "2026-12-17"
+    "fetched": "2026-12-18",
+    "as_of": "2026-12-18"
   },
   "fred_Core PCE": {
     "value": {
@@ -76,8 +76,8 @@
       "sig": "Re-accelerating at 65% above Fed target -- hike risk rising, PE compression ahead",
       "ma4": null
     },
-    "fetched": "2026-12-17",
-    "as_of": "2026-12-17"
+    "fetched": "2026-12-18",
+    "as_of": "2026-12-18"
   },
   "fred_10Y Treasury": {
     "value": {
@@ -87,17 +87,17 @@
       "is_index": false,
       "group": "RATES",
       "insight": "Risk-free rate \u00b7 rising compresses P/E multiples \u00b7 avg ~4%",
-      "current": "4.84%",
-      "mo3": "4.95%",
+      "current": "4.90%",
+      "mo3": "4.96%",
       "mo12": "4.09%",
       "trend": "\u25bc",
-      "date": "Dec 15 2026",
-      "obs_date": "2026-12-15",
+      "date": "Dec 16 2026",
+      "obs_date": "2026-12-16",
       "sig": "Easing -- early tailwind for rate-sensitive sectors and international ADRs",
       "ma4": null
     },
-    "fetched": "2026-12-17",
-    "as_of": "2026-12-17"
+    "fetched": "2026-12-18",
+    "as_of": "2026-12-18"
   },
   "fred_2Y Treasury": {
     "value": {
@@ -107,17 +107,17 @@
       "is_index": false,
       "group": "RATES",
       "insight": "Fed expectations proxy \u00b7 rising = no rate cuts priced in",
-      "current": "4.67%",
-      "mo3": "4.56%",
-      "mo12": "3.54%",
+      "current": "4.71%",
+      "mo3": "4.63%",
+      "mo12": "3.51%",
       "trend": "\u25b2",
-      "date": "Dec 15 2026",
-      "obs_date": "2026-12-15",
+      "date": "Dec 16 2026",
+      "obs_date": "2026-12-16",
       "sig": "Market pricing in zero rate cuts -- tight monetary policy embedded for the foreseeable future",
       "ma4": null
     },
-    "fetched": "2026-12-17",
-    "as_of": "2026-12-17"
+    "fetched": "2026-12-18",
+    "as_of": "2026-12-18"
   },
   "fred_Yield Curve (10Y-2Y)": {
     "value": {
@@ -127,17 +127,17 @@
       "is_index": false,
       "group": "RATES",
       "insight": "Negative = inverted = recession signal 12-18mo ahead",
-      "current": "0.19%",
-      "mo3": "0.33%",
-      "mo12": "0.58%",
+      "current": "0.18%",
+      "mo3": "0.32%",
+      "mo12": "0.57%",
       "trend": "\u25bc",
-      "date": "Dec 16 2026",
-      "obs_date": "2026-12-16",
+      "date": "Dec 17 2026",
+      "obs_date": "2026-12-17",
       "sig": "Nearly flat -- disinversion underway but not yet a steepening growth signal; watch direction",
       "ma4": null
     },
-    "fetched": "2026-12-17",
-    "as_of": "2026-12-17"
+    "fetched": "2026-12-18",
+    "as_of": "2026-12-18"
   },
   "fred_Fed Funds Rate": {
     "value": {
@@ -151,13 +151,13 @@
       "mo3": "3.63%",
       "mo12": "3.64%",
       "trend": "\u25b2",
-      "date": "Dec 15 2026",
-      "obs_date": "2026-12-15",
+      "date": "Dec 16 2026",
+      "obs_date": "2026-12-16",
       "sig": "Fed has been HIKING -- tightening restarted; pressure on long-duration valuations and leveraged balance sheets",
       "ma4": null
     },
-    "fetched": "2026-12-17",
-    "as_of": "2026-12-17"
+    "fetched": "2026-12-18",
+    "as_of": "2026-12-18"
   },
   "fred_HY Credit Spread": {
     "value": {
@@ -176,8 +176,8 @@
       "sig": "Near normal range -- credit not flashing a directional macro signal today",
       "ma4": null
     },
-    "fetched": "2026-12-17",
-    "as_of": "2026-12-17"
+    "fetched": "2026-12-18",
+    "as_of": "2026-12-18"
   },
   "fred_Unemployment": {
     "value": {
@@ -196,8 +196,8 @@
       "sig": "Very tight labor keeps wage inflation sticky -- good for workers, complicates Fed pivot timing",
       "ma4": null
     },
-    "fetched": "2026-12-17",
-    "as_of": "2026-12-17"
+    "fetched": "2026-12-18",
+    "as_of": "2026-12-18"
   },
   "fred_WTI Crude Oil": {
     "value": {
@@ -211,16 +211,16 @@
       "fallback_id": "DCOILWTICO",
       "prefix": "$",
       "insight": "Energy price \u00b7 >$85 = inflation pressure & input cost risk",
-      "current": "$80.5",
-      "mo3": "$101.9",
-      "mo12": "$60.1",
+      "current": "$81.1",
+      "mo3": "$100.3",
+      "mo12": "$58.9",
       "trend": "\u25bc",
-      "date": "Dec 17 2026",
-      "obs_date": "2026-12-17",
+      "date": "Dec 18 2026",
+      "obs_date": "2026-12-18",
       "sig": "Easing energy prices -- removes one inflationary pressure; positive for Fed flexibility"
     },
-    "fetched": "2026-12-17",
-    "as_of": "2026-12-17"
+    "fetched": "2026-12-18",
+    "as_of": "2026-12-18"
   },
   "fred_Gold Price": {
     "value": {
@@ -234,16 +234,16 @@
       "prefix": "$",
       "no_pct": true,
       "insight": "Fear/inflation hedge \u00b7 rising+lowVIX = stealth fear signal",
-      "current": "$3,683",
-      "mo3": "$4,400",
-      "mo12": "$4,243",
+      "current": "$3,648",
+      "mo3": "$4,425",
+      "mo12": "$4,218",
       "trend": "\u25bc",
-      "date": "Dec 17 2026",
-      "obs_date": "2026-12-17",
+      "date": "Dec 18 2026",
+      "obs_date": "2026-12-18",
       "sig": "Gold retreating -- fear premium fading; risk appetite improving"
     },
-    "fetched": "2026-12-17",
-    "as_of": "2026-12-17"
+    "fetched": "2026-12-18",
+    "as_of": "2026-12-18"
   },
   "fred_Consumer Sentiment": {
     "value": {
@@ -263,8 +263,8 @@
       "sig": "Consumer deeply pessimistic -- spending contraction risk; watch retail and discretionary sectors",
       "ma4": null
     },
-    "fetched": "2026-12-17",
-    "as_of": "2026-12-17"
+    "fetched": "2026-12-18",
+    "as_of": "2026-12-18"
   },
   "fred_Shiller CAPE (US)": {
     "value": {
@@ -275,54 +275,54 @@
       "group": "VALUATION",
       "no_pct": true,
       "insight": "Cyclically Adj PE \u00b7 10yr smoothed \u00b7 hist avg 17x \u00b7 ~41 = 2nd highest ever",
-      "current": "36.9",
+      "current": "37.4",
       "mo3": "40.3",
       "mo12": "39.6",
       "trend": "\u25bc",
-      "date": "Dec 17 2026",
-      "obs_date": "2026-12-17",
-      "sig": "117% above hist avg -- top decile of all valuations since 1881; long-term mean reversion case strongly favors ex-US and deep value"
+      "date": "Dec 18 2026",
+      "obs_date": "2026-12-18",
+      "sig": "120% above hist avg -- top decile of all valuations since 1881; long-term mean reversion case strongly favors ex-US and deep value"
     },
-    "fetched": "2026-12-17",
-    "as_of": "2026-12-17"
+    "fetched": "2026-12-18",
+    "as_of": "2026-12-18"
   },
   "fear_greed": {
     "value": {
-      "score": 31,
+      "score": 40,
       "label": "Fear",
       "color": "#e97316",
       "signal": "Pessimism elevated -- watch for entry setups",
-      "prev_close": 23,
-      "prev_week": 24,
-      "prev_month": 26,
-      "prev_year": 38,
+      "prev_close": 32,
+      "prev_week": 28,
+      "prev_month": 30,
+      "prev_year": 42,
       "cached": false
     },
-    "fetched": "2026-12-17",
-    "as_of": "2026-12-17"
+    "fetched": "2026-12-18",
+    "as_of": "2026-12-18"
   },
   "market_indicators": {
     "value": {
       "vix": {
-        "value": "21.40",
-        "label": "CAUTIOUS",
-        "color": "#e97316",
-        "signal": "\u2192 Slightly elevated -- no broad panic signal",
-        "prev": "23.77"
+        "value": "19.71",
+        "label": "NORMAL",
+        "color": "#6b7280",
+        "signal": "\u2192 Normal -- market calm, no stress signal",
+        "prev": "20.38"
       },
       "spx": {
-        "value": "7,132",
-        "chg": "+2.27%",
-        "label": "RALLY",
-        "color": "#057a55",
-        "prev": "6,974"
+        "value": "7,220",
+        "chg": "+0.32%",
+        "label": "UP",
+        "color": "#86c440",
+        "prev": "7,197"
       },
       "rut": {
-        "value": "2,643",
-        "chg": "+1.39%",
-        "label": "RALLY",
-        "color": "#057a55",
-        "prev": "2,607"
+        "value": "2,679",
+        "chg": "+0.42%",
+        "label": "UP",
+        "color": "#86c440",
+        "prev": "2,668"
       },
       "urth_pe": 22.57,
       "urth_pe_stale": true,
@@ -332,10 +332,10 @@
       "efa_pe_source": "PE_CONFIG (2026-09-10)",
       "market_state": "OPEN",
       "market_status_label": "",
-      "pulse": "S&P +2.27% (RALLY) \u00b7 Russell +1.39% (RALLY) \u00b7 VIX 21.4 (CAUTIOUS) -- broad strength -- be selective"
+      "pulse": "S&P +0.32% (UP) \u00b7 Russell +0.42% (UP) \u00b7 VIX 19.7 (NORMAL) -- broad strength -- be selective"
     },
-    "fetched": "2026-12-17",
-    "as_of": "2026-12-17"
+    "fetched": "2026-12-18",
+    "as_of": "2026-12-18"
   },
   "screens_si": {
     "value": {
@@ -440,7 +440,7 @@
       "CNH": 2,
       "MSI": 1
     },
-    "fetched": "2026-12-17",
+    "fetched": "2026-12-18",
     "as_of": "2026-11-17"
   },
   "screens_mf": {
@@ -518,23 +518,23 @@
         18
       ],
       [
-        "EFXT",
+        "EXPE",
         19
       ],
       [
-        "EXPE",
+        "FOXA",
         20
       ],
       [
-        "FOXA",
+        "GTX",
         21
       ],
       [
-        "GTX",
+        "IT",
         22
       ],
       [
-        "IT",
+        "GCT",
         23
       ],
       [
@@ -578,19 +578,19 @@
         33
       ],
       [
-        "KFY",
+        "KBR",
         34
       ],
       [
-        "LUGDF",
+        "KFY",
         35
       ],
       [
-        "MMS",
+        "LUGDF",
         36
       ],
       [
-        "MU",
+        "MMS",
         37
       ],
       [
@@ -646,8 +646,8 @@
         50
       ]
     ],
-    "fetched": "2026-12-17",
-    "as_of": "2026-12-17"
+    "fetched": "2026-12-18",
+    "as_of": "2026-12-18"
   },
   "screens_am": {
     "value": [
@@ -1224,6 +1224,11 @@
       "date": "2026-12-17",
       "score": 74,
       "label": "OVERHEATED"
+    },
+    {
+      "date": "2026-12-18",
+      "score": 90,
+      "label": "EXTREME OVERHEATED"
     }
   ],
   "fred_Jobless Claims (ICSA)": {
@@ -1244,8 +1249,8 @@
       "sig": "4-wk avg: 187,000 | Very tight labor -- consumer spending well supported; wage inflation risk remains",
       "ma4": 187000
     },
-    "fetched": "2026-12-17",
-    "as_of": "2026-12-17"
+    "fetched": "2026-12-18",
+    "as_of": "2026-12-18"
   },
   "fred_GDP Growth YoY": {
     "value": {
@@ -1263,8 +1268,8 @@
       "obs_date": "2026-07-01",
       "sig": "At/above trend growth -- healthy macro backdrop; not a headwind for mean reversion"
     },
-    "fetched": "2026-12-17",
-    "as_of": "2026-12-17"
+    "fetched": "2026-12-18",
+    "as_of": "2026-12-18"
   },
   "fred_US Dollar Index (Broad)": {
     "value": {
@@ -1285,7 +1290,7 @@
       "sig": "Strong dollar headwind -- crushes earnings of multinationals and makes intl ADRs cheaper in USD",
       "ma4": null
     },
-    "fetched": "2026-12-17",
-    "as_of": "2026-12-17"
+    "fetched": "2026-12-18",
+    "as_of": "2026-12-18"
   }
 }

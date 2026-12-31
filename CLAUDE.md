@@ -25,8 +25,9 @@ Do not use em dashes or en dashes in anything you write for him (replies, commen
   Update it after meaningful changes.
 - The GitHub workflow runs Python 3.13. Test with the same version.
 - Never put a backslash inside the curly braces of an f-string.
-- The Claude Routine reads the iShares fund pages for URTH and EFA P/E through the web-fetch agent (opening pages
-  works there; confirmed Dec 18 2026). Do not use stockanalysis.com: its pages come back as copies weeks old.
+- URTH and EFA P/E: market.py reads the iShares fund pages live on every build. The Claude Routine opens no web pages
+  (scheduled runs cannot: the permission request goes unanswered). It copies the last live P/E from run_cache.json into
+  clauderoutinedata.json as the backup (since Dec 31 2026). Do not use stockanalysis.com: its copies are weeks old.
 - The pipeline starts when clauderoutinedata.json is pushed. Do not change the triggers in
   .github/workflows/daily.yml without asking.
 - The routine and a bot push to main every day. Use "git pull --no-rebase --no-edit" before

@@ -158,10 +158,9 @@ value is expected behaviour when CAPE hasn't moved in 3 months due to 10yr smoot
 - Priority 1 (since Dec 18 2026): market.py reads the iShares fund pages directly every run (_fetch_ishares_pe:
   webqc-datapoint="fundamentalsAndRisk-priceEarnings" and its "as of" date; fund name checked in the page title;
   5 to 60 sanity range). Tested from GitHub runners: 6 of 6 reads OK.
-- Priority 2: Claude Routine JSON (clauderoutinedata.json). The routine reads the iShares pages once a week (Mondays,
-  or any day the saved number is over 7 days old or the last check failed) and carries the numbers forward. Each entry
-  has "as_of". Kept as an independent backup (iShares blocked GitHub runners in Sep 2026). Review in late Jan 2027:
-  if the direct read never failed, the routine can drop its fetch and only push the trigger file.
+- Priority 2 (changed Dec 31 2026): Claude Routine JSON (clauderoutinedata.json). Every weekday the routine copies the last
+  live iShares P/E and its "as_of" date from run_cache.json (saved by the previous build). It opens no web pages. If the
+  last build had no valid live number, it keeps the previous one. This is a recent copy, not a separate route to iShares.
 - Page shows "iShares Dec 17" (date of the number shown). Health: amber when the iShares page could not be read;
   amber "update needed" after 21 days (PE_STALE_DAYS); red + red run + GitHub email after 35 days (PE_ALARM_DAYS).
 - Priority 3: PE_CONFIG dict in market.py (hardcoded fallback)
@@ -1366,3 +1365,9 @@ overhead not worth it). Ready to implement if a daily JS-rendered source is need
 - Code: market.py (PE_CONFIG 23.49 / 18.31 Dec 17, EFA CSV product ID 239623, reads as_of, PE_STALE_DAYS 21, PE_ALARM_DAYS 35), health.py (check_pe_age), main.py (calls it), html_builder.py ("iShares Dec 17" under each P/E). Shadow test old vs new on 5 scenarios: only the intended differences.
 - Later the same day (Anil: keep it simple; daily is fine): tested on side branch pe-source-test that GitHub runners can read the iShares pages directly (6 of 6), so market.py now reads iShares every run as priority 1, the routine's weekly number is priority 2 and PE_CONFIG priority 3. Price-adjusting a weekly number with Yahoo prices was considered and dropped (not needed with a daily official number). Shadow test on GitHub, old vs new on the same data: identical page today; simulated iShares failures fall back as designed with amber/red warnings.
 - Cleanup and open items (end of Dec 18): Anil deleted every side branch on GitHub (pe-source-test, pe-ishares-live, backup-gate-fix, lean-routine, feed-retries and seven old claude/... routine branches); only main is left. Branch deletes from the Claude cloud session are blocked by its proxy, so Anil deletes branches on the GitHub website. Open: (1) phone alerts for a failed weekly check need notifications turned on for the Daily Market Warmup task in the Claude app; (2) the iShares read runs inside the Yahoo market block, so a Yahoo outage reuses yesterday's cached P/E (accepted, harmless); (3) debug_etf_pe.py notes are outdated (say no automated source works): delete or update when convenient; (4) late Jan 2027: if the direct iShares read never failed, consider dropping the routine's weekly fetch. First live test of all of this: Mon Dec 21 8:10 AM Boise.
+### Dec 31 2026: routine stops opening iShares, copies the saved live P/E instead
+- Problem: the routine's own iShares check failed on all 9 scheduled runs from Dec 21 to Dec 31. The web page reader asks for permission and nobody is there to answer. The page was never affected: market.py read iShares live on every weekday morning build (Dec 30 numbers on Dec 31: URTH 24.79, EFA 19.24). Only the backup was stuck at Dec 17.
+- Fix (Anil's go, Dec 31): new prompt for Daily Market Warmup. A small script inside the prompt copies urth_pe and efa_pe from run_cache.json when the source starts with "iShares (live", the value is 5 to 60 and the date is not older than the saved one; otherwise it keeps the previous number. No web fetch, no agent, no phone alert. It still pushes every run to start the build. Tested on 9 scenarios on Python 3.13. No page code, schedule or workflow change.
+- If iShares breaks: amber the same day, second amber after 21 days, red plus GitHub email after 35 days. Closes the Dec 18 open items (1) phone alerts and (4) late January review.
+- If market.py ever renames urth_pe, urth_pe_asof, urth_pe_source (or the efa_ ones), or changes the "iShares (live" wording, update the routine prompt too.
+- To check: first scheduled run with the new prompt is Fri Jan 1 2027, 8:10 AM Boise.

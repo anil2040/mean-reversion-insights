@@ -1,9 +1,22 @@
 {
-  "date": "2026-12-31",
-  "time_collected_utc": "15:16",
+  "date": "2027-01-01",
+  "time_collected_utc": "15:10",
   "etf_pe": {
-    "URTH": {"pe_ttm": 23.49, "as_of": "2026-12-17", "proxy_for": "MSCI World", "source": "ishares.com"},
-    "EFA":  {"pe_ttm": 18.31, "as_of": "2026-12-17", "proxy_for": "MSCI EAFE ex-US Developed", "source": "ishares.com"}
+    "URTH": {
+      "pe_ttm": 24.79,
+      "as_of": "2026-12-30",
+      "proxy_for": "MSCI World",
+      "source": "ishares.com"
+    },
+    "EFA": {
+      "pe_ttm": 19.24,
+      "as_of": "2026-12-30",
+      "proxy_for": "MSCI EAFE ex-US Developed",
+      "source": "ishares.com"
+    }
   },
-  "pe_check": {"date": "2026-12-31", "status": "failed: iShares pages could not be fetched"}
+  "pe_check": {
+    "date": "2027-01-01",
+    "status": "ok"
+  }
 }
